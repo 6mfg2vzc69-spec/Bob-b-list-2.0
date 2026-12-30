@@ -1,8 +1,0 @@
-produce_id,produce_name,category,month,status,origin,verification,organic_priority,evidence_confidence,source_ids
-apple,Apple,uk,1,in-season,🇬🇧 UK — seasonal availability; check label and production method,,high,High,S01|S02|S05|S07
-forced-rhubarb,Forced Rhubarb,uk,1,peak,🇬🇧 Yorkshire Triangle,,unranked,Medium,
-forced-rhubarb,Forced Rhubarb,uk,2,peak,🇬🇧 Yorkshire Triangle,,unranked,Medium,
-forced-rhubarb,Forced Rhubarb,uk,3,in-season,🇬🇧 Yorkshire / UK,,unranked,Medium,
-asparagus,British Asparagus,uk,4,in-season,🇬🇧 UK,,unranked,Medium,
-asparagus,British Asparagus,uk,5,in-season,🇬🇧 UK,,unranked,Medium,
-asparagus,British Asparagus,uk,6,in-season,🇬🇧 UK,,unranked,Medium,
