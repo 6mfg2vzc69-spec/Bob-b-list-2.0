@@ -1,7 +1,7 @@
 {
   "meta": {
     "appName": "Bob's List",
-    "version": "2026.12.30-5",
+    "version": "2026.12.30-9",
     "lastReviewed": "2026-12-30"
   },
   "months": [
@@ -26,7 +26,9 @@
       "colours": [
         "#e3f3df",
         "#4e9a45"
-      ]
+      ],
+      "iconFile": "aisle/fresh-produce",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "bakery",
@@ -35,7 +37,9 @@
       "colours": [
         "#fff0cc",
         "#d99a12"
-      ]
+      ],
+      "iconFile": "aisle/bakery",
+      "iconSource": "fluent-emoji:bread"
     },
     {
       "id": "chilled-dairy",
@@ -44,7 +48,9 @@
       "colours": [
         "#e0edff",
         "#3f7fd6"
-      ]
+      ],
+      "iconFile": "aisle/chilled-dairy",
+      "iconSource": "fluent-emoji:glass-of-milk"
     },
     {
       "id": "meat-fish",
@@ -53,7 +59,9 @@
       "colours": [
         "#ffe1e4",
         "#d65368"
-      ]
+      ],
+      "iconFile": "aisle/meat-fish",
+      "iconSource": "fluent-emoji:fish"
     },
     {
       "id": "freezer",
@@ -62,7 +70,9 @@
       "colours": [
         "#d9f4f4",
         "#1f9a9e"
-      ]
+      ],
+      "iconFile": "aisle/freezer",
+      "iconSource": "fluent-emoji:ice"
     },
     {
       "id": "cupboard",
@@ -71,7 +81,9 @@
       "colours": [
         "#fbe5d6",
         "#c4672f"
-      ]
+      ],
+      "iconFile": "aisle/cupboard",
+      "iconSource": "fluent-emoji:canned-food"
     },
     {
       "id": "drinks",
@@ -80,7 +92,9 @@
       "colours": [
         "#eee3fb",
         "#8a5ac2"
-      ]
+      ],
+      "iconFile": "aisle/drinks",
+      "iconSource": "fluent-emoji:cup-with-straw"
     },
     {
       "id": "household",
@@ -89,7 +103,9 @@
       "colours": [
         "#e5e9ef",
         "#66758c"
-      ]
+      ],
+      "iconFile": "aisle/household",
+      "iconSource": "fluent-emoji:sponge"
     },
     {
       "id": "other",
@@ -98,7 +114,9 @@
       "colours": [
         "#eeebe6",
         "#8d8478"
-      ]
+      ],
+      "iconFile": "aisle/other",
+      "iconSource": "fluent-emoji:shopping-cart"
     }
   ],
   "subcategories": {
@@ -163,31 +181,94 @@
   "staples": [
     {
       "name": "Semi-skimmed milk",
-      "aisle": "Chilled & Dairy"
+      "aisle": "Chilled & Dairy",
+      "id": "semi-skimmed-milk",
+      "icon": "catalogue/semi-skimmed-milk",
+      "iconSource": "fluent-emoji:glass-of-milk"
     },
     {
       "name": "Free-range eggs",
-      "aisle": "Chilled & Dairy"
+      "aisle": "Chilled & Dairy",
+      "id": "free-range-eggs",
+      "icon": "catalogue/free-range-eggs",
+      "iconSource": "fluent-emoji:egg"
     },
     {
       "name": "Greek yoghurt",
-      "aisle": "Chilled & Dairy"
+      "aisle": "Chilled & Dairy",
+      "id": "greek-yoghurt",
+      "icon": "catalogue/greek-yoghurt",
+      "iconSource": "fluent-emoji:custard"
     },
     {
       "name": "Sourdough loaf",
-      "aisle": "Bakery"
+      "aisle": "Bakery",
+      "id": "sourdough-loaf",
+      "icon": "catalogue/sourdough-loaf",
+      "iconSource": "fluent-emoji:bread"
     },
     {
       "name": "Extra virgin olive oil",
-      "aisle": "Cupboard"
+      "aisle": "Cupboard",
+      "id": "extra-virgin-olive-oil",
+      "icon": "catalogue/extra-virgin-olive-oil",
+      "iconSource": "fluent-emoji:amphora"
     },
     {
       "name": "Tinned chopped tomatoes",
-      "aisle": "Cupboard"
+      "aisle": "Cupboard",
+      "id": "tinned-chopped-tomatoes",
+      "icon": "catalogue/tinned-chopped-tomatoes",
+      "iconSource": "fluent-emoji:canned-food"
     },
     {
       "name": "Salted butter",
-      "aisle": "Chilled & Dairy"
+      "aisle": "Chilled & Dairy",
+      "id": "salted-butter",
+      "icon": "catalogue/salted-butter",
+      "iconSource": "fluent-emoji:butter"
+    },
+    {
+      "name": "Cheddar cheese",
+      "aisle": "Chilled & Dairy",
+      "id": "cheddar-cheese",
+      "icon": "catalogue/cheddar-cheese",
+      "iconSource": "fluent-emoji:cheese-wedge"
+    },
+    {
+      "name": "Bananas",
+      "aisle": "Fresh Produce",
+      "id": "bananas",
+      "icon": "catalogue/bananas",
+      "iconSource": "fluent-emoji:banana"
+    },
+    {
+      "name": "Wholemeal bread",
+      "aisle": "Bakery",
+      "id": "wholemeal-bread",
+      "icon": "catalogue/wholemeal-bread",
+      "iconSource": "fluent-emoji:bread"
+    },
+    {
+      "name": "Basmati rice",
+      "aisle": "Cupboard",
+      "id": "basmati-rice",
+      "icon": "catalogue/basmati-rice",
+      "iconSource": "fluent-emoji:cooked-rice"
+    },
+    {
+      "name": "Spaghetti",
+      "aisle": "Cupboard",
+      "id": "spaghetti",
+      "icon": "catalogue/spaghetti",
+      "iconSource": "fluent-emoji:spaghetti"
+    },
+    {
+      "name": "Tea bags",
+      "aisle": "Drinks",
+      "id": "tea-bags",
+      "icon": "catalogue/tea-bags",
+      "iconSource": "fluent-emoji:hot-beverage"
     }
   ],
   "catalogue": [
@@ -198,7 +279,9 @@
       "subcategory": "Fruit",
       "aliases": [
         "banana"
-      ]
+      ],
+      "icon": "catalogue/bananas",
+      "iconSource": "fluent-emoji:banana"
     },
     {
       "id": "blueberries",
@@ -207,7 +290,9 @@
       "subcategory": "Berries",
       "aliases": [
         "blueberry"
-      ]
+      ],
+      "icon": "catalogue/blueberries",
+      "iconSource": "fluent-emoji:blueberries"
     },
     {
       "id": "green-grapes",
@@ -217,7 +302,9 @@
       "aliases": [
         "grapes",
         "grape"
-      ]
+      ],
+      "icon": "catalogue/green-grapes",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "pears",
@@ -228,7 +315,9 @@
         "pear",
         "ripe pears",
         "ripe and ready pears"
-      ]
+      ],
+      "icon": "catalogue/pears",
+      "iconSource": "fluent-emoji:pear"
     },
     {
       "id": "roasting-potatoes",
@@ -239,7 +328,9 @@
         "potatoes",
         "roast potatoes",
         "best potatoes"
-      ]
+      ],
+      "icon": "catalogue/roasting-potatoes",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "carrots",
@@ -248,7 +339,9 @@
       "subcategory": "Potatoes & Roots",
       "aliases": [
         "carrot"
-      ]
+      ],
+      "icon": "catalogue/carrots",
+      "iconSource": "fluent-emoji:carrot"
     },
     {
       "id": "onions",
@@ -258,7 +351,9 @@
       "aliases": [
         "onions",
         "onion"
-      ]
+      ],
+      "icon": "catalogue/onions",
+      "iconSource": "fluent-emoji:onion"
     },
     {
       "id": "red-onions",
@@ -267,7 +362,9 @@
       "subcategory": "Vegetables",
       "aliases": [
         "red onion"
-      ]
+      ],
+      "icon": "catalogue/red-onions",
+      "iconSource": "fluent-emoji:onion"
     },
     {
       "id": "garlic",
@@ -276,7 +373,9 @@
       "subcategory": "Vegetables",
       "aliases": [
         "garlic bulbs"
-      ]
+      ],
+      "icon": "catalogue/garlic",
+      "iconSource": "fluent-emoji:garlic"
     },
     {
       "id": "broccoli",
@@ -285,7 +384,9 @@
       "subcategory": "Vegetables",
       "aliases": [
         "broccoli florets"
-      ]
+      ],
+      "icon": "catalogue/broccoli",
+      "iconSource": "fluent-emoji:broccoli"
     },
     {
       "id": "spinach",
@@ -294,7 +395,9 @@
       "subcategory": "Salad",
       "aliases": [
         "baby spinach"
-      ]
+      ],
+      "icon": "catalogue/spinach",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "lettuce",
@@ -303,7 +406,9 @@
       "subcategory": "Salad",
       "aliases": [
         "lettuce leaves"
-      ]
+      ],
+      "icon": "catalogue/lettuce",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "cucumber",
@@ -312,7 +417,9 @@
       "subcategory": "Salad",
       "aliases": [
         "cucumbers"
-      ]
+      ],
+      "icon": "catalogue/cucumber",
+      "iconSource": "fluent-emoji:cucumber"
     },
     {
       "id": "lemons",
@@ -321,7 +428,9 @@
       "subcategory": "Fruit",
       "aliases": [
         "lemon"
-      ]
+      ],
+      "icon": "catalogue/lemons",
+      "iconSource": "fluent-emoji:lemon"
     },
     {
       "id": "limes",
@@ -330,7 +439,9 @@
       "subcategory": "Fruit",
       "aliases": [
         "lime"
-      ]
+      ],
+      "icon": "catalogue/limes",
+      "iconSource": "fluent-emoji:lemon"
     },
     {
       "id": "oranges",
@@ -339,7 +450,9 @@
       "subcategory": "Fruit",
       "aliases": [
         "orange"
-      ]
+      ],
+      "icon": "catalogue/oranges",
+      "iconSource": "fluent-emoji:tangerine"
     },
     {
       "id": "avocados",
@@ -348,7 +461,9 @@
       "subcategory": "Fruit",
       "aliases": [
         "avocado"
-      ]
+      ],
+      "icon": "catalogue/avocados",
+      "iconSource": "fluent-emoji:avocado"
     },
     {
       "id": "fresh-basil",
@@ -357,7 +472,9 @@
       "subcategory": "Herbs",
       "aliases": [
         "basil"
-      ]
+      ],
+      "icon": "catalogue/fresh-basil",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "fresh-coriander",
@@ -367,7 +484,9 @@
       "aliases": [
         "coriander",
         "cilantro"
-      ]
+      ],
+      "icon": "catalogue/fresh-coriander",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "white-bread",
@@ -376,7 +495,9 @@
       "subcategory": "Bread",
       "aliases": [
         "loaf of white bread"
-      ]
+      ],
+      "icon": "catalogue/white-bread",
+      "iconSource": "fluent-emoji:bread"
     },
     {
       "id": "wholemeal-bread",
@@ -385,7 +506,9 @@
       "subcategory": "Bread",
       "aliases": [
         "wholemeal loaf"
-      ]
+      ],
+      "icon": "catalogue/wholemeal-bread",
+      "iconSource": "fluent-emoji:bread"
     },
     {
       "id": "bagels",
@@ -394,7 +517,9 @@
       "subcategory": "Bread",
       "aliases": [
         "bagel"
-      ]
+      ],
+      "icon": "catalogue/bagels",
+      "iconSource": "fluent-emoji:bagel"
     },
     {
       "id": "wraps",
@@ -404,7 +529,9 @@
       "aliases": [
         "wraps",
         "tortilla"
-      ]
+      ],
+      "icon": "catalogue/wraps",
+      "iconSource": "fluent-emoji:stuffed-flatbread"
     },
     {
       "id": "croissants",
@@ -413,7 +540,9 @@
       "subcategory": "Bakery & Cakes",
       "aliases": [
         "croissant"
-      ]
+      ],
+      "icon": "catalogue/croissants",
+      "iconSource": "fluent-emoji:croissant"
     },
     {
       "id": "whole-milk",
@@ -423,7 +552,9 @@
       "aliases": [
         "full fat milk",
         "milk"
-      ]
+      ],
+      "icon": "catalogue/whole-milk",
+      "iconSource": "fluent-emoji:glass-of-milk"
     },
     {
       "id": "semi-skimmed-milk",
@@ -432,7 +563,9 @@
       "subcategory": "Milk & Cream",
       "aliases": [
         "semi skimmed milk"
-      ]
+      ],
+      "icon": "catalogue/semi-skimmed-milk",
+      "iconSource": "fluent-emoji:glass-of-milk"
     },
     {
       "id": "skimmed-milk",
@@ -441,7 +574,9 @@
       "subcategory": "Milk & Cream",
       "aliases": [
         "skimmed milk"
-      ]
+      ],
+      "icon": "catalogue/skimmed-milk",
+      "iconSource": "fluent-emoji:glass-of-milk"
     },
     {
       "id": "oat-milk",
@@ -450,7 +585,9 @@
       "subcategory": "Milk & Cream",
       "aliases": [
         "oat drink"
-      ]
+      ],
+      "icon": "catalogue/oat-milk",
+      "iconSource": "fluent-emoji:cup-with-straw"
     },
     {
       "id": "cheddar",
@@ -459,7 +596,9 @@
       "subcategory": "Cheese",
       "aliases": [
         "cheddar"
-      ]
+      ],
+      "icon": "catalogue/cheddar",
+      "iconSource": "fluent-emoji:cheese-wedge"
     },
     {
       "id": "mozzarella",
@@ -468,7 +607,9 @@
       "subcategory": "Cheese",
       "aliases": [
         "mozzarella cheese"
-      ]
+      ],
+      "icon": "catalogue/mozzarella",
+      "iconSource": "fluent-emoji:cheese-wedge"
     },
     {
       "id": "eggs",
@@ -478,7 +619,9 @@
       "aliases": [
         "eggs",
         "egg"
-      ]
+      ],
+      "icon": "catalogue/eggs",
+      "iconSource": "fluent-emoji:egg"
     },
     {
       "id": "butter",
@@ -487,7 +630,9 @@
       "subcategory": "Butter & Spreads",
       "aliases": [
         "butter"
-      ]
+      ],
+      "icon": "catalogue/butter",
+      "iconSource": "fluent-emoji:butter"
     },
     {
       "id": "cream-cheese",
@@ -496,7 +641,9 @@
       "subcategory": "Cheese",
       "aliases": [
         "soft cheese"
-      ]
+      ],
+      "icon": "catalogue/cream-cheese",
+      "iconSource": "fluent-emoji:cheese-wedge"
     },
     {
       "id": "hummus",
@@ -505,7 +652,9 @@
       "subcategory": "Chilled Foods",
       "aliases": [
         "houmous"
-      ]
+      ],
+      "icon": "catalogue/hummus",
+      "iconSource": "fluent-emoji:bowl-with-spoon"
     },
     {
       "id": "chicken-breast",
@@ -515,7 +664,9 @@
       "aliases": [
         "chicken breasts",
         "chicken"
-      ]
+      ],
+      "icon": "catalogue/chicken-breast",
+      "iconSource": "fluent-emoji:poultry-leg"
     },
     {
       "id": "minced-beef",
@@ -525,7 +676,9 @@
       "aliases": [
         "mince",
         "minced beef"
-      ]
+      ],
+      "icon": "catalogue/minced-beef",
+      "iconSource": "fluent-emoji:cut-of-meat"
     },
     {
       "id": "salmon",
@@ -534,7 +687,9 @@
       "subcategory": "Fish & Seafood",
       "aliases": [
         "salmon"
-      ]
+      ],
+      "icon": "catalogue/salmon",
+      "iconSource": "fluent-emoji:fish"
     },
     {
       "id": "tuna-steaks",
@@ -543,7 +698,9 @@
       "subcategory": "Fish & Seafood",
       "aliases": [
         "tuna"
-      ]
+      ],
+      "icon": "catalogue/tuna-steaks",
+      "iconSource": "fluent-emoji:fish"
     },
     {
       "id": "sausages",
@@ -552,7 +709,9 @@
       "subcategory": "Meat",
       "aliases": [
         "sausage"
-      ]
+      ],
+      "icon": "catalogue/sausages",
+      "iconSource": "fluent-emoji:hot-dog"
     },
     {
       "id": "tofu",
@@ -561,7 +720,9 @@
       "subcategory": "Plant-based",
       "aliases": [
         "firm tofu"
-      ]
+      ],
+      "icon": "catalogue/tofu",
+      "iconSource": "fluent-emoji:pot-of-food"
     },
     {
       "id": "frozen-peas",
@@ -570,7 +731,9 @@
       "subcategory": "Frozen Fruit & Vegetables",
       "aliases": [
         "peas"
-      ]
+      ],
+      "icon": "catalogue/frozen-peas",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "frozen-berries",
@@ -579,14 +742,18 @@
       "subcategory": "Frozen Fruit & Vegetables",
       "aliases": [
         "frozen berries"
-      ]
+      ],
+      "icon": "catalogue/frozen-berries",
+      "iconSource": "fluent-emoji:blueberries"
     },
     {
       "id": "frozen-spinach",
       "name": "Frozen Spinach",
       "aisle": "Freezer",
       "subcategory": "Frozen Fruit & Vegetables",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/frozen-spinach",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "ice-cream",
@@ -595,7 +762,9 @@
       "subcategory": "Frozen Desserts",
       "aliases": [
         "icecream"
-      ]
+      ],
+      "icon": "catalogue/ice-cream",
+      "iconSource": "fluent-emoji:ice-cream"
     },
     {
       "id": "basmati-rice",
@@ -605,14 +774,18 @@
       "aliases": [
         "rice",
         "basmati"
-      ]
+      ],
+      "icon": "catalogue/basmati-rice",
+      "iconSource": "fluent-emoji:cooked-rice"
     },
     {
       "id": "brown-rice",
       "name": "Brown Rice",
       "aisle": "Cupboard",
       "subcategory": "Rice & Grains",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/brown-rice",
+      "iconSource": "fluent-emoji:cooked-rice"
     },
     {
       "id": "penne",
@@ -623,7 +796,9 @@
         "penne past",
         "pasta",
         "penne pasta"
-      ]
+      ],
+      "icon": "catalogue/penne",
+      "iconSource": "fluent-emoji:spaghetti"
     },
     {
       "id": "spaghetti",
@@ -632,7 +807,9 @@
       "subcategory": "Pasta & Noodles",
       "aliases": [
         "spagetti"
-      ]
+      ],
+      "icon": "catalogue/spaghetti",
+      "iconSource": "fluent-emoji:spaghetti"
     },
     {
       "id": "noodles",
@@ -641,7 +818,9 @@
       "subcategory": "Pasta & Noodles",
       "aliases": [
         "egg noodles"
-      ]
+      ],
+      "icon": "catalogue/noodles",
+      "iconSource": "fluent-emoji:spaghetti"
     },
     {
       "id": "chickpeas",
@@ -651,7 +830,9 @@
       "aliases": [
         "chick pea",
         "garbanzo beans"
-      ]
+      ],
+      "icon": "catalogue/chickpeas",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "kidney-beans",
@@ -660,7 +841,9 @@
       "subcategory": "Tinned & Jarred",
       "aliases": [
         "red kidney beans"
-      ]
+      ],
+      "icon": "catalogue/kidney-beans",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "chopped-tomatoes",
@@ -670,7 +853,9 @@
       "aliases": [
         "tinned tomatoes",
         "chopped tomatoes"
-      ]
+      ],
+      "icon": "catalogue/chopped-tomatoes",
+      "iconSource": "fluent-emoji:canned-food"
     },
     {
       "id": "tomato-puree",
@@ -679,14 +864,18 @@
       "subcategory": "Tinned & Jarred",
       "aliases": [
         "tomato paste"
-      ]
+      ],
+      "icon": "catalogue/tomato-puree",
+      "iconSource": "fluent-emoji:canned-food"
     },
     {
       "id": "coconut-milk",
       "name": "Coconut Milk",
       "aisle": "Cupboard",
       "subcategory": "Tinned & Jarred",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/coconut-milk",
+      "iconSource": "fluent-emoji:coconut"
     },
     {
       "id": "olive-oil",
@@ -696,14 +885,18 @@
       "aliases": [
         "olive oil",
         "evoo"
-      ]
+      ],
+      "icon": "catalogue/olive-oil",
+      "iconSource": "fluent-emoji:amphora"
     },
     {
       "id": "rapeseed-oil",
       "name": "Rapeseed Oil",
       "aisle": "Cupboard",
       "subcategory": "Oils & Condiments",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/rapeseed-oil",
+      "iconSource": "fluent-emoji:amphora"
     },
     {
       "id": "soy-sauce",
@@ -712,14 +905,18 @@
       "subcategory": "Oils & Condiments",
       "aliases": [
         "soya sauce"
-      ]
+      ],
+      "icon": "catalogue/soy-sauce",
+      "iconSource": "fluent-emoji:amphora"
     },
     {
       "id": "balsamic-vinegar",
       "name": "Balsamic Vinegar",
       "aisle": "Cupboard",
       "subcategory": "Oils & Condiments",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/balsamic-vinegar",
+      "iconSource": "fluent-emoji:amphora"
     },
     {
       "id": "plain-flour",
@@ -728,7 +925,9 @@
       "subcategory": "Baking",
       "aliases": [
         "flour"
-      ]
+      ],
+      "icon": "catalogue/plain-flour",
+      "iconSource": "fluent-emoji:bread"
     },
     {
       "id": "self-raising-flour",
@@ -737,7 +936,9 @@
       "subcategory": "Baking",
       "aliases": [
         "self raising flour"
-      ]
+      ],
+      "icon": "catalogue/self-raising-flour",
+      "iconSource": "fluent-emoji:bread"
     },
     {
       "id": "caster-sugar",
@@ -746,7 +947,9 @@
       "subcategory": "Baking",
       "aliases": [
         "sugar"
-      ]
+      ],
+      "icon": "catalogue/caster-sugar",
+      "iconSource": "fluent-emoji:candy"
     },
     {
       "id": "bicarbonate",
@@ -756,7 +959,9 @@
       "aliases": [
         "bicarb",
         "baking soda"
-      ]
+      ],
+      "icon": "catalogue/bicarbonate",
+      "iconSource": "fluent-emoji:salt"
     },
     {
       "id": "walnuts",
@@ -765,7 +970,9 @@
       "subcategory": "Dried Fruit & Nuts",
       "aliases": [
         "walnut pieces"
-      ]
+      ],
+      "icon": "catalogue/walnuts",
+      "iconSource": "fluent-emoji:chestnut"
     },
     {
       "id": "almonds",
@@ -774,14 +981,18 @@
       "subcategory": "Dried Fruit & Nuts",
       "aliases": [
         "almond"
-      ]
+      ],
+      "icon": "catalogue/almonds",
+      "iconSource": "fluent-emoji:peanuts"
     },
     {
       "id": "peanut-butter",
       "name": "Peanut Butter",
       "aisle": "Cupboard",
       "subcategory": "Breakfast",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/peanut-butter",
+      "iconSource": "fluent-emoji:peanuts"
     },
     {
       "id": "porridge-oats",
@@ -790,7 +1001,9 @@
       "subcategory": "Breakfast",
       "aliases": [
         "oats"
-      ]
+      ],
+      "icon": "catalogue/porridge-oats",
+      "iconSource": "fluent-emoji:bowl-with-spoon"
     },
     {
       "id": "cornflakes",
@@ -799,7 +1012,9 @@
       "subcategory": "Breakfast",
       "aliases": [
         "corn flakes"
-      ]
+      ],
+      "icon": "catalogue/cornflakes",
+      "iconSource": "fluent-emoji:bowl-with-spoon"
     },
     {
       "id": "crisps",
@@ -808,7 +1023,9 @@
       "subcategory": "Snacks",
       "aliases": [
         "crisps"
-      ]
+      ],
+      "icon": "catalogue/crisps",
+      "iconSource": "fluent-emoji:pretzel"
     },
     {
       "id": "hula-hoops",
@@ -817,7 +1034,9 @@
       "subcategory": "Snacks",
       "aliases": [
         "hula hoops crisps"
-      ]
+      ],
+      "icon": "catalogue/hula-hoops",
+      "iconSource": "fluent-emoji:pretzel"
     },
     {
       "id": "still-water",
@@ -826,21 +1045,27 @@
       "subcategory": "Water",
       "aliases": [
         "water"
-      ]
+      ],
+      "icon": "catalogue/still-water",
+      "iconSource": "fluent-emoji:droplet"
     },
     {
       "id": "orange-juice",
       "name": "Orange Juice",
       "aisle": "Drinks",
       "subcategory": "Juice",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/orange-juice",
+      "iconSource": "fluent-emoji:beverage-box"
     },
     {
       "id": "apple-juice",
       "name": "Apple Juice",
       "aisle": "Drinks",
       "subcategory": "Juice",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/apple-juice",
+      "iconSource": "fluent-emoji:beverage-box"
     },
     {
       "id": "tea-bags",
@@ -849,7 +1074,9 @@
       "subcategory": "Tea & Coffee",
       "aliases": [
         "tea"
-      ]
+      ],
+      "icon": "catalogue/tea-bags",
+      "iconSource": "fluent-emoji:hot-beverage"
     },
     {
       "id": "coffee",
@@ -858,7 +1085,9 @@
       "subcategory": "Tea & Coffee",
       "aliases": [
         "coffee"
-      ]
+      ],
+      "icon": "catalogue/coffee",
+      "iconSource": "fluent-emoji:hot-beverage"
     },
     {
       "id": "washing-up-liquid",
@@ -867,14 +1096,18 @@
       "subcategory": "Cleaning",
       "aliases": [
         "washing up liquid"
-      ]
+      ],
+      "icon": "catalogue/washing-up-liquid",
+      "iconSource": "fluent-emoji:soap"
     },
     {
       "id": "dishwasher-tablets",
       "name": "Dishwasher Tablets",
       "aisle": "Household",
       "subcategory": "Cleaning",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/dishwasher-tablets",
+      "iconSource": "fluent-emoji:soap"
     },
     {
       "id": "laundry-detergent",
@@ -884,7 +1117,9 @@
       "aliases": [
         "washing powder",
         "washing liquid"
-      ]
+      ],
+      "icon": "catalogue/laundry-detergent",
+      "iconSource": "fluent-emoji:lotion-bottle"
     },
     {
       "id": "toilet-roll",
@@ -893,14 +1128,18 @@
       "subcategory": "Paper & Household",
       "aliases": [
         "toilet paper"
-      ]
+      ],
+      "icon": "catalogue/toilet-roll",
+      "iconSource": "fluent-emoji:roll-of-paper"
     },
     {
       "id": "kitchen-roll",
       "name": "Kitchen Roll",
       "aisle": "Household",
       "subcategory": "Paper & Household",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/kitchen-roll",
+      "iconSource": "fluent-emoji:roll-of-paper"
     },
     {
       "id": "bin-bags",
@@ -909,14 +1148,61 @@
       "subcategory": "Cleaning",
       "aliases": [
         "rubbish bags"
-      ]
+      ],
+      "icon": "catalogue/bin-bags",
+      "iconSource": "fluent-emoji:basket"
     },
     {
       "id": "toothpaste",
       "name": "Toothpaste",
       "aisle": "Household",
       "subcategory": "Personal Care",
-      "aliases": []
+      "aliases": [],
+      "icon": "catalogue/toothpaste",
+      "iconSource": "fluent-emoji:toothbrush"
+    },
+    {
+      "id": "greek-yoghurt",
+      "name": "Greek Yoghurt",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Yoghurt",
+      "aliases": [
+        "yogurt",
+        "yoghurt",
+        "greek yogurt"
+      ],
+      "icon": "catalogue/greek-yoghurt",
+      "iconSource": "fluent-emoji:custard"
+    },
+    {
+      "id": "natural-yoghurt",
+      "name": "Natural Yoghurt",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Yoghurt",
+      "aliases": [
+        "plain yoghurt",
+        "plain yogurt"
+      ],
+      "icon": "catalogue/natural-yoghurt",
+      "iconSource": "fluent-emoji:custard"
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon",
+      "aisle": "Meat & Fish",
+      "subcategory": "Meat",
+      "aliases": [],
+      "icon": "catalogue/bacon",
+      "iconSource": "fluent-emoji:bacon"
+    },
+    {
+      "id": "baked-beans",
+      "name": "Baked Beans",
+      "aisle": "Cupboard",
+      "subcategory": "Tinned & Jarred",
+      "aliases": [],
+      "icon": "catalogue/baked-beans",
+      "iconSource": "fluent-emoji:canned-food"
     }
   ],
   "organicLabels": {

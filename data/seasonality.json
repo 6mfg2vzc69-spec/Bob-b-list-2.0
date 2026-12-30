@@ -1,7 +1,7 @@
 {
   "meta": {
     "appName": "Bob's List",
-    "version": "2026.12.30-5",
+    "version": "2026.12.30-9",
     "status": "research-backed-draft",
     "note": "UK seasonality and import origin evidence are separate. Month-specific origin leads supplied by the user remain unverified unless source evidence is explicitly attached. Import partner rankings are not quality rankings. Organic priority is not a health-risk score.",
     "methodology": "UK seasonality, UK import trade, pesticide monitoring and organic-system evidence are distinct datasets. Origin trade rankings are not quality or sustainability rankings. Unknown evidence is shown as unknown.",
@@ -459,7 +459,9 @@
         355,
         85
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/apple",
+      "iconSource": "fluent-emoji:red-apple"
     },
     {
       "id": "avocado",
@@ -498,7 +500,9 @@
         110,
         50
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/avocado",
+      "iconSource": "fluent-emoji:avocado"
     },
     {
       "id": "banana",
@@ -535,7 +539,9 @@
         50,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/banana",
+      "iconSource": "fluent-emoji:banana"
     },
     {
       "id": "blackberry",
@@ -589,7 +595,9 @@
         270,
         60
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/blackberry",
+      "iconSource": "fluent-emoji:blueberries"
     },
     {
       "id": "blackcurrant",
@@ -638,7 +646,9 @@
         270,
         60
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/blackcurrant",
+      "iconSource": "fluent-emoji:blueberries"
     },
     {
       "id": "blueberry",
@@ -677,7 +687,9 @@
         270,
         65
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/blueberry",
+      "iconSource": "fluent-emoji:blueberries"
     },
     {
       "id": "cherry",
@@ -731,7 +743,9 @@
         355,
         85
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/cherry",
+      "iconSource": "fluent-emoji:cherries"
     },
     {
       "id": "coconut",
@@ -768,7 +782,9 @@
         35,
         50
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/coconut",
+      "iconSource": "fluent-emoji:coconut"
     },
     {
       "id": "cranberry",
@@ -812,7 +828,9 @@
         355,
         80
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/cranberry",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "damson",
@@ -856,7 +874,9 @@
         270,
         60
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/damson",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "dates",
@@ -893,7 +913,9 @@
         42,
         55
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/dates",
+      "iconSource": "fluent-emoji:palm-tree"
     },
     {
       "id": "dragon-fruit",
@@ -929,7 +951,9 @@
         340,
         80
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/dragon-fruit",
+      "iconSource": "fluent-emoji:cactus"
     },
     {
       "id": "elderberry",
@@ -973,7 +997,9 @@
         270,
         60
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/elderberry",
+      "iconSource": "fluent-emoji:blueberries"
     },
     {
       "id": "figs",
@@ -1009,7 +1035,9 @@
         300,
         60
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/figs",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "gooseberry",
@@ -1053,7 +1081,9 @@
         35,
         40
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/gooseberry",
+      "iconSource": "fluent-emoji:green-apple"
     },
     {
       "id": "grapefruit",
@@ -1090,7 +1120,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/grapefruit",
+      "iconSource": "fluent-emoji:tangerine"
     },
     {
       "id": "grapes",
@@ -1128,7 +1160,9 @@
         270,
         65
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/grapes",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "greengage",
@@ -1172,7 +1206,9 @@
         35,
         40
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/greengage",
+      "iconSource": "fluent-emoji:green-apple"
     },
     {
       "id": "guava",
@@ -1209,7 +1245,9 @@
         35,
         40
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/guava",
+      "iconSource": "fluent-emoji:mango"
     },
     {
       "id": "kiwi",
@@ -1245,7 +1283,9 @@
         110,
         50
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/kiwi",
+      "iconSource": "fluent-emoji:kiwi-fruit"
     },
     {
       "id": "lemon",
@@ -1283,7 +1323,9 @@
         50,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/lemon",
+      "iconSource": "fluent-emoji:lemon"
     },
     {
       "id": "lime",
@@ -1320,7 +1362,9 @@
         50,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/lime",
+      "iconSource": "fluent-emoji:lemon"
     },
     {
       "id": "loganberry",
@@ -1364,7 +1408,9 @@
         270,
         60
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/loganberry",
+      "iconSource": "fluent-emoji:strawberry"
     },
     {
       "id": "mandarin-clementine",
@@ -1402,7 +1448,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/mandarin-clementine",
+      "iconSource": "fluent-emoji:tangerine"
     },
     {
       "id": "mango",
@@ -1439,7 +1487,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/mango",
+      "iconSource": "fluent-emoji:mango"
     },
     {
       "id": "melon",
@@ -1476,7 +1526,9 @@
         110,
         50
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/melon",
+      "iconSource": "fluent-emoji:melon"
     },
     {
       "id": "nectarine",
@@ -1512,7 +1564,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/nectarine",
+      "iconSource": "fluent-emoji:peach"
     },
     {
       "id": "orange",
@@ -1550,7 +1604,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/orange",
+      "iconSource": "fluent-emoji:tangerine"
     },
     {
       "id": "papaya",
@@ -1586,7 +1642,9 @@
         35,
         40
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/papaya",
+      "iconSource": "fluent-emoji:mango"
     },
     {
       "id": "passion-fruit",
@@ -1622,7 +1680,9 @@
         270,
         60
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/passion-fruit",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "peach",
@@ -1658,7 +1718,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/peach",
+      "iconSource": "fluent-emoji:peach"
     },
     {
       "id": "pear",
@@ -1727,7 +1789,9 @@
         110,
         50
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/pear",
+      "iconSource": "fluent-emoji:pear"
     },
     {
       "id": "pears",
@@ -1764,7 +1828,9 @@
         35,
         40
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/pears",
+      "iconSource": "fluent-emoji:pear"
     },
     {
       "id": "pineapple",
@@ -1801,7 +1867,9 @@
         50,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/pineapple",
+      "iconSource": "fluent-emoji:pineapple"
     },
     {
       "id": "plum",
@@ -1850,7 +1918,9 @@
         300,
         60
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/plum",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "pomegranate",
@@ -1887,7 +1957,9 @@
         355,
         80
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/pomegranate",
+      "iconSource": "fluent-emoji:red-apple"
     },
     {
       "id": "quince",
@@ -1923,7 +1995,9 @@
         35,
         40
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/quince",
+      "iconSource": "fluent-emoji:pear"
     },
     {
       "id": "raspberry",
@@ -1983,7 +2057,9 @@
         355,
         80
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/raspberry",
+      "iconSource": "fluent-emoji:strawberry"
     },
     {
       "id": "redcurrant",
@@ -2032,7 +2108,9 @@
         355,
         80
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/redcurrant",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "rhubarb",
@@ -2101,7 +2179,9 @@
         340,
         80
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/rhubarb",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "strawberry",
@@ -2167,7 +2247,9 @@
         355,
         85
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/strawberry",
+      "iconSource": "fluent-emoji:strawberry"
     },
     {
       "id": "tayberry",
@@ -2206,7 +2288,9 @@
         270,
         60
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/tayberry",
+      "iconSource": "fluent-emoji:strawberry"
     },
     {
       "id": "watermelon",
@@ -2243,7 +2327,9 @@
         355,
         85
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/watermelon",
+      "iconSource": "fluent-emoji:watermelon"
     },
     {
       "id": "morel-mushrooms",
@@ -2282,7 +2368,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/morel-mushrooms",
+      "iconSource": "fluent-emoji:mushroom"
     },
     {
       "id": "mushroom",
@@ -2336,7 +2424,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/mushroom",
+      "iconSource": "fluent-emoji:mushroom"
     },
     {
       "id": "wild-mushrooms",
@@ -2385,7 +2475,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/wild-mushrooms",
+      "iconSource": "fluent-emoji:mushroom"
     },
     {
       "id": "basil",
@@ -2422,7 +2514,9 @@
         110,
         50
       ],
-      "subcategory": "Herbs"
+      "subcategory": "Herbs",
+      "icon": "produce/basil",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "coriander-leaf",
@@ -2459,7 +2553,9 @@
         110,
         50
       ],
-      "subcategory": "Herbs"
+      "subcategory": "Herbs",
+      "icon": "produce/coriander-leaf",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "dill",
@@ -2495,7 +2591,9 @@
         110,
         50
       ],
-      "subcategory": "Herbs"
+      "subcategory": "Herbs",
+      "icon": "produce/dill",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "mint",
@@ -2532,7 +2630,9 @@
         110,
         50
       ],
-      "subcategory": "Herbs"
+      "subcategory": "Herbs",
+      "icon": "produce/mint",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "parsley",
@@ -2569,7 +2669,9 @@
         110,
         50
       ],
-      "subcategory": "Herbs"
+      "subcategory": "Herbs",
+      "icon": "produce/parsley",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "baby-spinach",
@@ -2623,7 +2725,9 @@
         110,
         50
       ],
-      "subcategory": "Salad"
+      "subcategory": "Salad",
+      "icon": "produce/baby-spinach",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "chestnut",
@@ -2672,7 +2776,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/chestnut",
+      "iconSource": "fluent-emoji:chestnut"
     },
     {
       "id": "cassava",
@@ -2709,7 +2815,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/cassava",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "taro",
@@ -2746,7 +2854,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/taro",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "yam",
@@ -2782,7 +2892,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/yam",
+      "iconSource": "fluent-emoji:roasted-sweet-potato"
     },
     {
       "id": "pre-packed-salad-baby-leaf",
@@ -2818,7 +2930,9 @@
         110,
         50
       ],
-      "subcategory": "Salad"
+      "subcategory": "Salad",
+      "icon": "produce/pre-packed-salad-baby-leaf",
+      "iconSource": "fluent-emoji:green-salad"
     },
     {
       "id": "coriander-seed",
@@ -2854,7 +2968,9 @@
         110,
         50
       ],
-      "subcategory": "Herbs"
+      "subcategory": "Herbs",
+      "icon": "produce/coriander-seed",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "asparagus",
@@ -2900,7 +3016,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/asparagus",
+      "iconSource": "fluent-emoji:seedling"
     },
     {
       "id": "aubergine",
@@ -2964,7 +3082,9 @@
         270,
         65
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/aubergine",
+      "iconSource": "fluent-emoji:eggplant"
     },
     {
       "id": "beetroot",
@@ -3058,7 +3178,9 @@
         300,
         60
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/beetroot",
+      "iconSource": "fluent-emoji:tomato"
     },
     {
       "id": "bitter-gourd",
@@ -3094,7 +3216,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/bitter-gourd",
+      "iconSource": "fluent-emoji:cucumber"
     },
     {
       "id": "bottle-gourd",
@@ -3130,7 +3254,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/bottle-gourd",
+      "iconSource": "fluent-emoji:cucumber"
     },
     {
       "id": "broad-bean",
@@ -3179,7 +3305,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/broad-bean",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "broccoli",
@@ -3245,7 +3373,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/broccoli",
+      "iconSource": "fluent-emoji:broccoli"
     },
     {
       "id": "brussels-sprouts",
@@ -3313,7 +3443,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/brussels-sprouts",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "butternut-squash",
@@ -3362,7 +3494,9 @@
         28,
         90
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/butternut-squash",
+      "iconSource": "fluent-emoji:jack-o-lantern"
     },
     {
       "id": "cabbage",
@@ -3424,7 +3558,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/cabbage",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "carrot",
@@ -3513,7 +3649,9 @@
         28,
         95
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/carrot",
+      "iconSource": "fluent-emoji:carrot"
     },
     {
       "id": "carrot-storage",
@@ -3596,7 +3734,9 @@
         28,
         95
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/carrot-storage",
+      "iconSource": "fluent-emoji:carrot"
     },
     {
       "id": "cauliflower",
@@ -3667,7 +3807,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/cauliflower",
+      "iconSource": "fluent-emoji:broccoli"
     },
     {
       "id": "celeriac",
@@ -3726,7 +3868,9 @@
         42,
         55
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/celeriac",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "celery",
@@ -3787,7 +3931,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/celery",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "chicory",
@@ -3881,7 +4027,9 @@
         110,
         50
       ],
-      "subcategory": "Salad"
+      "subcategory": "Salad",
+      "icon": "produce/chicory",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "chilli",
@@ -3945,7 +4093,9 @@
         355,
         85
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/chilli",
+      "iconSource": "fluent-emoji:hot-pepper"
     },
     {
       "id": "chinese-leaf-napa-cabbage",
@@ -3982,7 +4132,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/chinese-leaf-napa-cabbage",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "courgette",
@@ -4041,7 +4193,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/courgette",
+      "iconSource": "fluent-emoji:cucumber"
     },
     {
       "id": "cucumber",
@@ -4105,7 +4259,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/cucumber",
+      "iconSource": "fluent-emoji:cucumber"
     },
     {
       "id": "elderflower",
@@ -4149,7 +4305,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/elderflower",
+      "iconSource": "fluent-emoji:blossom"
     },
     {
       "id": "fennel",
@@ -4193,7 +4351,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/fennel",
+      "iconSource": "fluent-emoji:herb"
     },
     {
       "id": "french-bean",
@@ -4237,7 +4397,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/french-bean",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "garlic",
@@ -4291,7 +4453,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/garlic",
+      "iconSource": "fluent-emoji:garlic"
     },
     {
       "id": "globe-artichoke",
@@ -4340,7 +4504,9 @@
         42,
         55
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/globe-artichoke",
+      "iconSource": "fluent-emoji:tulip"
     },
     {
       "id": "green-beans",
@@ -4378,7 +4544,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/green-beans",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "green-chilli",
@@ -4416,7 +4584,9 @@
         355,
         85
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/green-chilli",
+      "iconSource": "fluent-emoji:seedling"
     },
     {
       "id": "jerusalem-artichoke",
@@ -4470,7 +4640,9 @@
         42,
         55
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/jerusalem-artichoke",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "kale",
@@ -4539,7 +4711,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/kale",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "kohlrabi",
@@ -4588,7 +4762,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/kohlrabi",
+      "iconSource": "fluent-emoji:broccoli"
     },
     {
       "id": "leek",
@@ -4666,7 +4842,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/leek",
+      "iconSource": "fluent-emoji:onion"
     },
     {
       "id": "lettuce",
@@ -4728,7 +4906,9 @@
         110,
         50
       ],
-      "subcategory": "Salad"
+      "subcategory": "Salad",
+      "icon": "produce/lettuce",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "mangetout",
@@ -4772,7 +4952,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/mangetout",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "marrow",
@@ -4831,7 +5013,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/marrow",
+      "iconSource": "fluent-emoji:cucumber"
     },
     {
       "id": "new-potatoes",
@@ -4885,7 +5069,9 @@
         35,
         50
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/new-potatoes",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "okra",
@@ -4923,7 +5109,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/okra",
+      "iconSource": "fluent-emoji:bell-pepper"
     },
     {
       "id": "onion",
@@ -4997,7 +5185,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/onion",
+      "iconSource": "fluent-emoji:onion"
     },
     {
       "id": "pak-choi",
@@ -5035,7 +5225,9 @@
         110,
         50
       ],
-      "subcategory": "Salad"
+      "subcategory": "Salad",
+      "icon": "produce/pak-choi",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "parsnip",
@@ -5114,7 +5306,9 @@
         42,
         55
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/parsnip",
+      "iconSource": "fluent-emoji:carrot"
     },
     {
       "id": "pea",
@@ -5178,7 +5372,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/pea",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "pepper",
@@ -5237,7 +5433,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/pepper",
+      "iconSource": "fluent-emoji:bell-pepper"
     },
     {
       "id": "potato",
@@ -5302,7 +5500,9 @@
         35,
         50
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/potato",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "pumpkin",
@@ -5361,7 +5561,9 @@
         28,
         90
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/pumpkin",
+      "iconSource": "fluent-emoji:jack-o-lantern"
     },
     {
       "id": "purple-sprouting-broccoli",
@@ -5405,7 +5607,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/purple-sprouting-broccoli",
+      "iconSource": "fluent-emoji:broccoli"
     },
     {
       "id": "radish",
@@ -5479,7 +5683,9 @@
         355,
         80
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/radish",
+      "iconSource": "fluent-emoji:tomato"
     },
     {
       "id": "red-cabbage",
@@ -5518,7 +5724,9 @@
         300,
         60
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/red-cabbage",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "red-onion",
@@ -5586,7 +5794,9 @@
         300,
         60
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/red-onion",
+      "iconSource": "fluent-emoji:onion"
     },
     {
       "id": "rocket",
@@ -5655,7 +5865,9 @@
         110,
         50
       ],
-      "subcategory": "Salad"
+      "subcategory": "Salad",
+      "icon": "produce/rocket",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "runner-bean",
@@ -5714,7 +5926,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/runner-bean",
+      "iconSource": "fluent-emoji:beans"
     },
     {
       "id": "samphire",
@@ -5773,7 +5987,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/samphire",
+      "iconSource": "fluent-emoji:seedling"
     },
     {
       "id": "savoy-cabbage",
@@ -5831,7 +6047,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/savoy-cabbage",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "shallot",
@@ -5899,7 +6117,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/shallot",
+      "iconSource": "fluent-emoji:onion"
     },
     {
       "id": "sorrel",
@@ -5968,7 +6188,9 @@
         110,
         50
       ],
-      "subcategory": "Herbs"
+      "subcategory": "Herbs",
+      "icon": "produce/sorrel",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "spinach",
@@ -6024,7 +6246,9 @@
         110,
         50
       ],
-      "subcategory": "Salad"
+      "subcategory": "Salad",
+      "icon": "produce/spinach",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "spring-greens",
@@ -6108,7 +6332,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/spring-greens",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "spring-onion",
@@ -6192,7 +6418,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/spring-onion",
+      "iconSource": "fluent-emoji:onion"
     },
     {
       "id": "squash",
@@ -6236,7 +6464,9 @@
         28,
         90
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/squash",
+      "iconSource": "fluent-emoji:jack-o-lantern"
     },
     {
       "id": "summer-squash",
@@ -6295,7 +6525,9 @@
         28,
         90
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/summer-squash",
+      "iconSource": "fluent-emoji:cucumber"
     },
     {
       "id": "swede",
@@ -6354,7 +6586,9 @@
         42,
         55
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/swede",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "sweet-potato",
@@ -6391,7 +6625,9 @@
         28,
         95
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/sweet-potato",
+      "iconSource": "fluent-emoji:roasted-sweet-potato"
     },
     {
       "id": "sweetcorn",
@@ -6440,7 +6676,9 @@
         50,
         95
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/sweetcorn",
+      "iconSource": "fluent-emoji:ear-of-corn"
     },
     {
       "id": "swiss-chard",
@@ -6509,7 +6747,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/swiss-chard",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "tomato",
@@ -6570,7 +6810,9 @@
         355,
         85
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/tomato",
+      "iconSource": "fluent-emoji:tomato"
     },
     {
       "id": "turnip",
@@ -6639,7 +6881,9 @@
         42,
         55
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/turnip",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "watercress",
@@ -6723,7 +6967,9 @@
         110,
         50
       ],
-      "subcategory": "Salad"
+      "subcategory": "Salad",
+      "icon": "produce/watercress",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "white-cabbage",
@@ -6781,7 +7027,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/white-cabbage",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "white-potato",
@@ -6844,7 +7092,9 @@
         35,
         50
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/white-potato",
+      "iconSource": "fluent-emoji:potato"
     },
     {
       "id": "winter-squash",
@@ -6893,7 +7143,9 @@
         28,
         90
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/winter-squash",
+      "iconSource": "fluent-emoji:jack-o-lantern"
     },
     {
       "id": "ginger",
@@ -6930,7 +7182,9 @@
         35,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/ginger",
+      "iconSource": "fluent-emoji:peanuts"
     },
     {
       "id": "turmeric",
@@ -6966,7 +7220,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/turmeric",
+      "iconSource": "fluent-emoji:peanuts"
     },
     {
       "id": "plantain",
@@ -7003,7 +7259,9 @@
         50,
         95
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/plantain",
+      "iconSource": "fluent-emoji:banana"
     },
     {
       "id": "forced-rhubarb",
@@ -7036,7 +7294,9 @@
         340,
         80
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/forced-rhubarb",
+      "iconSource": "fluent-emoji:leafy-green"
     },
     {
       "id": "parsnips",
@@ -7079,7 +7339,9 @@
         42,
         55
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/parsnips",
+      "iconSource": "fluent-emoji:carrot"
     },
     {
       "id": "british-asparagus",
@@ -7112,7 +7374,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/british-asparagus",
+      "iconSource": "fluent-emoji:seedling"
     },
     {
       "id": "strawberries",
@@ -7150,7 +7414,9 @@
         355,
         85
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/strawberries",
+      "iconSource": "fluent-emoji:strawberry"
     },
     {
       "id": "raspberries",
@@ -7188,7 +7454,9 @@
         355,
         80
       ],
-      "subcategory": "Berries"
+      "subcategory": "Berries",
+      "icon": "produce/raspberries",
+      "iconSource": "fluent-emoji:strawberry"
     },
     {
       "id": "mangoes",
@@ -7279,7 +7547,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/mangoes",
+      "iconSource": "fluent-emoji:mango"
     },
     {
       "id": "lychees",
@@ -7322,7 +7592,9 @@
         340,
         80
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/lychees",
+      "iconSource": "fluent-emoji:cherries"
     },
     {
       "id": "pomegranates",
@@ -7365,7 +7637,9 @@
         355,
         80
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/pomegranates",
+      "iconSource": "fluent-emoji:red-apple"
     },
     {
       "id": "passionfruit",
@@ -7420,7 +7694,9 @@
         270,
         60
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/passionfruit",
+      "iconSource": "fluent-emoji:grapes"
     },
     {
       "id": "blood-oranges",
@@ -7463,7 +7739,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/blood-oranges",
+      "iconSource": "fluent-emoji:tangerine"
     },
     {
       "id": "clementines",
@@ -7506,7 +7784,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/clementines",
+      "iconSource": "fluent-emoji:tangerine"
     },
     {
       "id": "peaches-nectarines",
@@ -7549,7 +7829,9 @@
         28,
         95
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/peaches-nectarines",
+      "iconSource": "fluent-emoji:peach"
     },
     {
       "id": "cherries",
@@ -7586,7 +7868,9 @@
         355,
         85
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/cherries",
+      "iconSource": "fluent-emoji:cherries"
     },
     {
       "id": "avocados",
@@ -7677,7 +7961,9 @@
         110,
         50
       ],
-      "subcategory": "Fruit"
+      "subcategory": "Fruit",
+      "icon": "produce/avocados",
+      "iconSource": "fluent-emoji:seedling"
     },
     {
       "id": "vine-tomatoes",
@@ -7768,7 +8054,9 @@
         355,
         85
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/vine-tomatoes",
+      "iconSource": "fluent-emoji:tomato"
     },
     {
       "id": "peppers",
@@ -7835,7 +8123,9 @@
         110,
         50
       ],
-      "subcategory": "Vegetables"
+      "subcategory": "Vegetables",
+      "icon": "produce/peppers",
+      "iconSource": "fluent-emoji:bell-pepper"
     },
     {
       "id": "sweet-potatoes",
@@ -7926,7 +8216,9 @@
         28,
         95
       ],
-      "subcategory": "Potatoes & Roots"
+      "subcategory": "Potatoes & Roots",
+      "icon": "produce/sweet-potatoes",
+      "iconSource": "fluent-emoji:roasted-sweet-potato"
     }
   ]
 }
