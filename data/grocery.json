@@ -1,11 +1,23 @@
 {
   "meta": {
     "appName": "Bob's List",
-    "version": "2.0.0",
-    "status": "research-backed-draft",
-    "referenceDate": "2026-12-28",
-    "lastReviewed": "2026-12-28"
+    "version": "2.1.0",
+    "lastReviewed": "2026-12-30"
   },
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
   "aisles": [
     "Fresh Produce",
     "Bakery",
@@ -17,6 +29,65 @@
     "Household",
     "Other"
   ],
+  "subcategories": {
+    "Fresh Produce": [
+      "Fruit",
+      "Berries",
+      "Salad",
+      "Vegetables",
+      "Potatoes & Roots",
+      "Herbs",
+      "Exotic Produce"
+    ],
+    "Bakery": [
+      "Bread",
+      "Bakery & Cakes"
+    ],
+    "Chilled & Dairy": [
+      "Milk & Cream",
+      "Yoghurt",
+      "Cheese",
+      "Eggs",
+      "Butter & Spreads",
+      "Chilled Foods"
+    ],
+    "Meat & Fish": [
+      "Meat",
+      "Poultry",
+      "Fish & Seafood",
+      "Plant-based"
+    ],
+    "Freezer": [
+      "Frozen Fruit & Vegetables",
+      "Frozen Meals",
+      "Frozen Desserts"
+    ],
+    "Cupboard": [
+      "Rice & Grains",
+      "Pasta & Noodles",
+      "Tinned & Jarred",
+      "Oils & Condiments",
+      "Baking",
+      "Dried Fruit & Nuts",
+      "Snacks",
+      "Breakfast"
+    ],
+    "Drinks": [
+      "Water",
+      "Juice",
+      "Tea & Coffee",
+      "Other Drinks"
+    ],
+    "Household": [
+      "Cleaning",
+      "Laundry",
+      "Paper & Household",
+      "Personal Care"
+    ],
+    "Other": [
+      "Uncategorised"
+    ]
+  },
   "staples": [
     {
       "name": "Semi-skimmed milk",
@@ -45,6 +116,735 @@
     {
       "name": "Salted butter",
       "aisle": "Chilled & Dairy"
+    }
+  ],
+  "catalogue": [
+    {
+      "id": "bananas",
+      "name": "Bananas",
+      "aisle": "Fresh Produce",
+      "subcategory": "Fruit",
+      "aliases": [
+        "banana"
+      ]
+    },
+    {
+      "id": "blueberries",
+      "name": "Blueberries",
+      "aisle": "Fresh Produce",
+      "subcategory": "Berries",
+      "aliases": [
+        "blueberry"
+      ]
+    },
+    {
+      "id": "green-grapes",
+      "name": "Green Grapes",
+      "aisle": "Fresh Produce",
+      "subcategory": "Fruit",
+      "aliases": [
+        "grapes",
+        "grape"
+      ]
+    },
+    {
+      "id": "pears",
+      "name": "Pears",
+      "aisle": "Fresh Produce",
+      "subcategory": "Fruit",
+      "aliases": [
+        "pear",
+        "ripe pears",
+        "ripe and ready pears"
+      ]
+    },
+    {
+      "id": "roasting-potatoes",
+      "name": "Roasting Potatoes",
+      "aisle": "Fresh Produce",
+      "subcategory": "Potatoes & Roots",
+      "aliases": [
+        "potatoes",
+        "roast potatoes",
+        "best potatoes"
+      ]
+    },
+    {
+      "id": "carrots",
+      "name": "Carrots",
+      "aisle": "Fresh Produce",
+      "subcategory": "Potatoes & Roots",
+      "aliases": [
+        "carrot"
+      ]
+    },
+    {
+      "id": "onions",
+      "name": "Brown Onions",
+      "aisle": "Fresh Produce",
+      "subcategory": "Vegetables",
+      "aliases": [
+        "onions",
+        "onion"
+      ]
+    },
+    {
+      "id": "red-onions",
+      "name": "Red Onions",
+      "aisle": "Fresh Produce",
+      "subcategory": "Vegetables",
+      "aliases": [
+        "red onion"
+      ]
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "aisle": "Fresh Produce",
+      "subcategory": "Vegetables",
+      "aliases": [
+        "garlic bulbs"
+      ]
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "aisle": "Fresh Produce",
+      "subcategory": "Vegetables",
+      "aliases": [
+        "broccoli florets"
+      ]
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach",
+      "aisle": "Fresh Produce",
+      "subcategory": "Salad",
+      "aliases": [
+        "baby spinach"
+      ]
+    },
+    {
+      "id": "lettuce",
+      "name": "Lettuce",
+      "aisle": "Fresh Produce",
+      "subcategory": "Salad",
+      "aliases": [
+        "lettuce leaves"
+      ]
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "aisle": "Fresh Produce",
+      "subcategory": "Salad",
+      "aliases": [
+        "cucumbers"
+      ]
+    },
+    {
+      "id": "lemons",
+      "name": "Lemons",
+      "aisle": "Fresh Produce",
+      "subcategory": "Fruit",
+      "aliases": [
+        "lemon"
+      ]
+    },
+    {
+      "id": "limes",
+      "name": "Limes",
+      "aisle": "Fresh Produce",
+      "subcategory": "Fruit",
+      "aliases": [
+        "lime"
+      ]
+    },
+    {
+      "id": "oranges",
+      "name": "Oranges",
+      "aisle": "Fresh Produce",
+      "subcategory": "Fruit",
+      "aliases": [
+        "orange"
+      ]
+    },
+    {
+      "id": "avocados",
+      "name": "Avocados",
+      "aisle": "Fresh Produce",
+      "subcategory": "Fruit",
+      "aliases": [
+        "avocado"
+      ]
+    },
+    {
+      "id": "fresh-basil",
+      "name": "Fresh Basil",
+      "aisle": "Fresh Produce",
+      "subcategory": "Herbs",
+      "aliases": [
+        "basil"
+      ]
+    },
+    {
+      "id": "fresh-coriander",
+      "name": "Fresh Coriander",
+      "aisle": "Fresh Produce",
+      "subcategory": "Herbs",
+      "aliases": [
+        "coriander",
+        "cilantro"
+      ]
+    },
+    {
+      "id": "white-bread",
+      "name": "White Bread",
+      "aisle": "Bakery",
+      "subcategory": "Bread",
+      "aliases": [
+        "loaf of white bread"
+      ]
+    },
+    {
+      "id": "wholemeal-bread",
+      "name": "Wholemeal Bread",
+      "aisle": "Bakery",
+      "subcategory": "Bread",
+      "aliases": [
+        "wholemeal loaf"
+      ]
+    },
+    {
+      "id": "bagels",
+      "name": "Bagels",
+      "aisle": "Bakery",
+      "subcategory": "Bread",
+      "aliases": [
+        "bagel"
+      ]
+    },
+    {
+      "id": "wraps",
+      "name": "Tortilla Wraps",
+      "aisle": "Bakery",
+      "subcategory": "Bread",
+      "aliases": [
+        "wraps",
+        "tortilla"
+      ]
+    },
+    {
+      "id": "croissants",
+      "name": "Croissants",
+      "aisle": "Bakery",
+      "subcategory": "Bakery & Cakes",
+      "aliases": [
+        "croissant"
+      ]
+    },
+    {
+      "id": "whole-milk",
+      "name": "Whole Milk",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Milk & Cream",
+      "aliases": [
+        "full fat milk",
+        "milk"
+      ]
+    },
+    {
+      "id": "semi-skimmed-milk",
+      "name": "Semi-skimmed Milk",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Milk & Cream",
+      "aliases": [
+        "semi skimmed milk"
+      ]
+    },
+    {
+      "id": "skimmed-milk",
+      "name": "Skimmed Milk",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Milk & Cream",
+      "aliases": [
+        "skimmed milk"
+      ]
+    },
+    {
+      "id": "oat-milk",
+      "name": "Oat Milk",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Milk & Cream",
+      "aliases": [
+        "oat drink"
+      ]
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar Cheese",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Cheese",
+      "aliases": [
+        "cheddar"
+      ]
+    },
+    {
+      "id": "mozzarella",
+      "name": "Mozzarella",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Cheese",
+      "aliases": [
+        "mozzarella cheese"
+      ]
+    },
+    {
+      "id": "eggs",
+      "name": "Free-range Eggs",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Eggs",
+      "aliases": [
+        "eggs",
+        "egg"
+      ]
+    },
+    {
+      "id": "butter",
+      "name": "Salted Butter",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Butter & Spreads",
+      "aliases": [
+        "butter"
+      ]
+    },
+    {
+      "id": "cream-cheese",
+      "name": "Cream Cheese",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Cheese",
+      "aliases": [
+        "soft cheese"
+      ]
+    },
+    {
+      "id": "hummus",
+      "name": "Hummus",
+      "aisle": "Chilled & Dairy",
+      "subcategory": "Chilled Foods",
+      "aliases": [
+        "houmous"
+      ]
+    },
+    {
+      "id": "chicken-breast",
+      "name": "Chicken Breast",
+      "aisle": "Meat & Fish",
+      "subcategory": "Poultry",
+      "aliases": [
+        "chicken breasts",
+        "chicken"
+      ]
+    },
+    {
+      "id": "minced-beef",
+      "name": "Beef Mince",
+      "aisle": "Meat & Fish",
+      "subcategory": "Meat",
+      "aliases": [
+        "mince",
+        "minced beef"
+      ]
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon Fillets",
+      "aisle": "Meat & Fish",
+      "subcategory": "Fish & Seafood",
+      "aliases": [
+        "salmon"
+      ]
+    },
+    {
+      "id": "tuna-steaks",
+      "name": "Tuna Steaks",
+      "aisle": "Meat & Fish",
+      "subcategory": "Fish & Seafood",
+      "aliases": [
+        "tuna"
+      ]
+    },
+    {
+      "id": "sausages",
+      "name": "Sausages",
+      "aisle": "Meat & Fish",
+      "subcategory": "Meat",
+      "aliases": [
+        "sausage"
+      ]
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu",
+      "aisle": "Meat & Fish",
+      "subcategory": "Plant-based",
+      "aliases": [
+        "firm tofu"
+      ]
+    },
+    {
+      "id": "frozen-peas",
+      "name": "Frozen Peas",
+      "aisle": "Freezer",
+      "subcategory": "Frozen Fruit & Vegetables",
+      "aliases": [
+        "peas"
+      ]
+    },
+    {
+      "id": "frozen-berries",
+      "name": "Frozen Mixed Berries",
+      "aisle": "Freezer",
+      "subcategory": "Frozen Fruit & Vegetables",
+      "aliases": [
+        "frozen berries"
+      ]
+    },
+    {
+      "id": "frozen-spinach",
+      "name": "Frozen Spinach",
+      "aisle": "Freezer",
+      "subcategory": "Frozen Fruit & Vegetables",
+      "aliases": []
+    },
+    {
+      "id": "ice-cream",
+      "name": "Ice Cream",
+      "aisle": "Freezer",
+      "subcategory": "Frozen Desserts",
+      "aliases": [
+        "icecream"
+      ]
+    },
+    {
+      "id": "basmati-rice",
+      "name": "Basmati Rice",
+      "aisle": "Cupboard",
+      "subcategory": "Rice & Grains",
+      "aliases": [
+        "rice",
+        "basmati"
+      ]
+    },
+    {
+      "id": "brown-rice",
+      "name": "Brown Rice",
+      "aisle": "Cupboard",
+      "subcategory": "Rice & Grains",
+      "aliases": []
+    },
+    {
+      "id": "penne",
+      "name": "Penne Pasta",
+      "aisle": "Cupboard",
+      "subcategory": "Pasta & Noodles",
+      "aliases": [
+        "penne past",
+        "pasta",
+        "penne pasta"
+      ]
+    },
+    {
+      "id": "spaghetti",
+      "name": "Spaghetti",
+      "aisle": "Cupboard",
+      "subcategory": "Pasta & Noodles",
+      "aliases": [
+        "spagetti"
+      ]
+    },
+    {
+      "id": "noodles",
+      "name": "Noodles",
+      "aisle": "Cupboard",
+      "subcategory": "Pasta & Noodles",
+      "aliases": [
+        "egg noodles"
+      ]
+    },
+    {
+      "id": "chickpeas",
+      "name": "Chickpeas",
+      "aisle": "Cupboard",
+      "subcategory": "Tinned & Jarred",
+      "aliases": [
+        "chick pea",
+        "garbanzo beans"
+      ]
+    },
+    {
+      "id": "kidney-beans",
+      "name": "Kidney Beans",
+      "aisle": "Cupboard",
+      "subcategory": "Tinned & Jarred",
+      "aliases": [
+        "red kidney beans"
+      ]
+    },
+    {
+      "id": "chopped-tomatoes",
+      "name": "Tinned Chopped Tomatoes",
+      "aisle": "Cupboard",
+      "subcategory": "Tinned & Jarred",
+      "aliases": [
+        "tinned tomatoes",
+        "chopped tomatoes"
+      ]
+    },
+    {
+      "id": "tomato-puree",
+      "name": "Tomato Purée",
+      "aisle": "Cupboard",
+      "subcategory": "Tinned & Jarred",
+      "aliases": [
+        "tomato paste"
+      ]
+    },
+    {
+      "id": "coconut-milk",
+      "name": "Coconut Milk",
+      "aisle": "Cupboard",
+      "subcategory": "Tinned & Jarred",
+      "aliases": []
+    },
+    {
+      "id": "olive-oil",
+      "name": "Extra Virgin Olive Oil",
+      "aisle": "Cupboard",
+      "subcategory": "Oils & Condiments",
+      "aliases": [
+        "olive oil",
+        "evoo"
+      ]
+    },
+    {
+      "id": "rapeseed-oil",
+      "name": "Rapeseed Oil",
+      "aisle": "Cupboard",
+      "subcategory": "Oils & Condiments",
+      "aliases": []
+    },
+    {
+      "id": "soy-sauce",
+      "name": "Soy Sauce",
+      "aisle": "Cupboard",
+      "subcategory": "Oils & Condiments",
+      "aliases": [
+        "soya sauce"
+      ]
+    },
+    {
+      "id": "balsamic-vinegar",
+      "name": "Balsamic Vinegar",
+      "aisle": "Cupboard",
+      "subcategory": "Oils & Condiments",
+      "aliases": []
+    },
+    {
+      "id": "plain-flour",
+      "name": "Plain Flour",
+      "aisle": "Cupboard",
+      "subcategory": "Baking",
+      "aliases": [
+        "flour"
+      ]
+    },
+    {
+      "id": "self-raising-flour",
+      "name": "Self-raising Flour",
+      "aisle": "Cupboard",
+      "subcategory": "Baking",
+      "aliases": [
+        "self raising flour"
+      ]
+    },
+    {
+      "id": "caster-sugar",
+      "name": "Caster Sugar",
+      "aisle": "Cupboard",
+      "subcategory": "Baking",
+      "aliases": [
+        "sugar"
+      ]
+    },
+    {
+      "id": "bicarbonate",
+      "name": "Bicarbonate of Soda",
+      "aisle": "Cupboard",
+      "subcategory": "Baking",
+      "aliases": [
+        "bicarb",
+        "baking soda"
+      ]
+    },
+    {
+      "id": "walnuts",
+      "name": "Walnuts",
+      "aisle": "Cupboard",
+      "subcategory": "Dried Fruit & Nuts",
+      "aliases": [
+        "walnut pieces"
+      ]
+    },
+    {
+      "id": "almonds",
+      "name": "Almonds",
+      "aisle": "Cupboard",
+      "subcategory": "Dried Fruit & Nuts",
+      "aliases": [
+        "almond"
+      ]
+    },
+    {
+      "id": "peanut-butter",
+      "name": "Peanut Butter",
+      "aisle": "Cupboard",
+      "subcategory": "Breakfast",
+      "aliases": []
+    },
+    {
+      "id": "porridge-oats",
+      "name": "Porridge Oats",
+      "aisle": "Cupboard",
+      "subcategory": "Breakfast",
+      "aliases": [
+        "oats"
+      ]
+    },
+    {
+      "id": "cornflakes",
+      "name": "Cornflakes",
+      "aisle": "Cupboard",
+      "subcategory": "Breakfast",
+      "aliases": [
+        "corn flakes"
+      ]
+    },
+    {
+      "id": "crisps",
+      "name": "Crisps",
+      "aisle": "Cupboard",
+      "subcategory": "Snacks",
+      "aliases": [
+        "crisps"
+      ]
+    },
+    {
+      "id": "hula-hoops",
+      "name": "Hula Hoops",
+      "aisle": "Cupboard",
+      "subcategory": "Snacks",
+      "aliases": [
+        "hula hoops crisps"
+      ]
+    },
+    {
+      "id": "still-water",
+      "name": "Still Water",
+      "aisle": "Drinks",
+      "subcategory": "Water",
+      "aliases": [
+        "water"
+      ]
+    },
+    {
+      "id": "orange-juice",
+      "name": "Orange Juice",
+      "aisle": "Drinks",
+      "subcategory": "Juice",
+      "aliases": []
+    },
+    {
+      "id": "apple-juice",
+      "name": "Apple Juice",
+      "aisle": "Drinks",
+      "subcategory": "Juice",
+      "aliases": []
+    },
+    {
+      "id": "tea-bags",
+      "name": "Tea Bags",
+      "aisle": "Drinks",
+      "subcategory": "Tea & Coffee",
+      "aliases": [
+        "tea"
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "Ground Coffee",
+      "aisle": "Drinks",
+      "subcategory": "Tea & Coffee",
+      "aliases": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "washing-up-liquid",
+      "name": "Washing-up Liquid",
+      "aisle": "Household",
+      "subcategory": "Cleaning",
+      "aliases": [
+        "washing up liquid"
+      ]
+    },
+    {
+      "id": "dishwasher-tablets",
+      "name": "Dishwasher Tablets",
+      "aisle": "Household",
+      "subcategory": "Cleaning",
+      "aliases": []
+    },
+    {
+      "id": "laundry-detergent",
+      "name": "Laundry Detergent",
+      "aisle": "Household",
+      "subcategory": "Laundry",
+      "aliases": [
+        "washing powder",
+        "washing liquid"
+      ]
+    },
+    {
+      "id": "toilet-roll",
+      "name": "Toilet Roll",
+      "aisle": "Household",
+      "subcategory": "Paper & Household",
+      "aliases": [
+        "toilet paper"
+      ]
+    },
+    {
+      "id": "kitchen-roll",
+      "name": "Kitchen Roll",
+      "aisle": "Household",
+      "subcategory": "Paper & Household",
+      "aliases": []
+    },
+    {
+      "id": "bin-bags",
+      "name": "Bin Bags",
+      "aisle": "Household",
+      "subcategory": "Cleaning",
+      "aliases": [
+        "rubbish bags"
+      ]
+    },
+    {
+      "id": "toothpaste",
+      "name": "Toothpaste",
+      "aisle": "Household",
+      "subcategory": "Personal Care",
+      "aliases": []
     }
   ]
 }
