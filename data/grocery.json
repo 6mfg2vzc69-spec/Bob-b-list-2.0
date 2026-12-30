@@ -2,22 +2,10 @@
   "meta": {
     "appName": "Bob's List",
     "version": "2.0.0",
+    "status": "research-backed-draft",
+    "referenceDate": "2026-12-28",
     "lastReviewed": "2026-12-28"
   },
-  "months": [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December"
-  ],
   "aisles": [
     "Fresh Produce",
     "Bakery",
