@@ -1,7 +1,7 @@
 {
   "meta": {
     "appName": "Bob's List",
-    "version": "2.1.0",
+    "version": "2026.12.30-2",
     "lastReviewed": "2026-12-30"
   },
   "months": [
@@ -19,15 +19,87 @@
     "December"
   ],
   "aisles": [
-    "Fresh Produce",
-    "Bakery",
-    "Chilled & Dairy",
-    "Meat & Fish",
-    "Freezer",
-    "Cupboard",
-    "Drinks",
-    "Household",
-    "Other"
+    {
+      "id": "fresh-produce",
+      "name": "Fresh Produce",
+      "icon": "🥬",
+      "colours": [
+        "#e3f3df",
+        "#4e9a45"
+      ]
+    },
+    {
+      "id": "bakery",
+      "name": "Bakery",
+      "icon": "🍞",
+      "colours": [
+        "#fff0cc",
+        "#d99a12"
+      ]
+    },
+    {
+      "id": "chilled-dairy",
+      "name": "Chilled & Dairy",
+      "icon": "🥛",
+      "colours": [
+        "#e0edff",
+        "#3f7fd6"
+      ]
+    },
+    {
+      "id": "meat-fish",
+      "name": "Meat & Fish",
+      "icon": "🐟",
+      "colours": [
+        "#ffe1e4",
+        "#d65368"
+      ]
+    },
+    {
+      "id": "freezer",
+      "name": "Freezer",
+      "icon": "❄️",
+      "colours": [
+        "#d9f4f4",
+        "#1f9a9e"
+      ]
+    },
+    {
+      "id": "cupboard",
+      "name": "Cupboard",
+      "icon": "🥫",
+      "colours": [
+        "#fbe5d6",
+        "#c4672f"
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "icon": "🧃",
+      "colours": [
+        "#eee3fb",
+        "#8a5ac2"
+      ]
+    },
+    {
+      "id": "household",
+      "name": "Household",
+      "icon": "🧽",
+      "colours": [
+        "#e5e9ef",
+        "#66758c"
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "icon": "🛒",
+      "colours": [
+        "#eeebe6",
+        "#8d8478"
+      ]
+    }
   ],
   "subcategories": {
     "Fresh Produce": [
@@ -846,5 +918,11 @@
       "subcategory": "Personal Care",
       "aliases": []
     }
-  ]
+  ],
+  "organicLabels": {
+    "high": "Higher priority",
+    "moderate": "Moderate priority",
+    "low": "Lower priority",
+    "unranked": "Not specifically ranked"
+  }
 }
