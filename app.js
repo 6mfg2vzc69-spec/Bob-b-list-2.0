@@ -15,7 +15,7 @@
   let search = "";
   let originSearch = "";
 
-  const APP_VERSION = "2026.12.30-2";
+  const APP_VERSION = "2026.12.30-5";
   const KEY = "bobs_list_state_v4";
 
   const AISLE_DEFS = Array.isArray(GROCERY.aisles) && GROCERY.aisles.length
@@ -389,7 +389,7 @@
     input.setAttribute("aria-expanded", "true");
   }
 
-  // ---- Emoji / colour helpers (prefer data fields; small fallbacks) ----
+  // ---- Emoji / colour helpers (Twemoji SVGs; Unicode kept in data) ----
   const KIND_DEFAULT_EMOJI = { citrus: "🍊", leaf: "🥬", fruit: "🧺", veg: "🌱", herb: "🌿" };
 
   function kindOf(p) {
@@ -410,6 +410,50 @@
     return [35, 40];
   }
 
+  /** Twemoji filename: hex codepoints, omit U+FE0F variation selector. */
+  function twemojiFile(emoji) {
+    const cps = [];
+    for (const ch of emoji || "") {
+      const cp = ch.codePointAt(0);
+      if (cp === 0xfe0f) continue;
+      cps.push(cp.toString(16));
+    }
+    return cps.length ? cps.join("-") + ".svg" : "";
+  }
+
+  /**
+   * Render a Twemoji <img>, falling back to Unicode text on error or missing file.
+   * Never returns an empty node — uses 🛒 if glyph is blank.
+   */
+  function emojiNode(emoji, className = "emoji") {
+    const glyph = emoji || "🛒";
+    const file = twemojiFile(glyph);
+    if (!file) {
+      const span = document.createElement("span");
+      span.className = className + " emoji-fallback";
+      span.textContent = glyph;
+      span.setAttribute("aria-hidden", "true");
+      return span;
+    }
+    const img = document.createElement("img");
+    img.className = className;
+    img.src = "./icons/emoji/" + file;
+    img.alt = "";
+    img.draggable = false;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 32;
+    img.height = 32;
+    img.addEventListener("error", () => {
+      const span = document.createElement("span");
+      span.className = className + " emoji-fallback";
+      span.textContent = glyph;
+      span.setAttribute("aria-hidden", "true");
+      img.replaceWith(span);
+    }, { once: true });
+    return img;
+  }
+
   // ---- Produce card (safe DOM) ----
   function card(p) {
     const m = p.months?.[viewedMonth];
@@ -428,8 +472,8 @@
 
     const icon = document.createElement("span");
     icon.className = "card-emoji";
-    icon.textContent = emojiOf(p);
     icon.setAttribute("aria-hidden", "true");
+    icon.append(emojiNode(emojiOf(p), "emoji"));
 
     const more = document.createElement("button");
     more.type = "button";
@@ -1002,6 +1046,22 @@
 
   const aisleIcon = (aisle) => (AISLE_META[aisle] || AISLE_META.Other || {}).icon || "🛒";
 
+  /**
+   * Icon resolution for list tiles / chips:
+   * produce emoji → aisle icon → shopping cart. Never blank.
+   */
+  function resolveListGlyph(item, produce) {
+    if (produce?.emoji) return produce.emoji;
+    if (item?.produceId) {
+      const p = PRODUCE.find((x) => x.id === item.produceId);
+      if (p?.emoji) return p.emoji;
+    }
+    if (item?.aisle === "Fresh Produce" || produce) {
+      return emojiOf(produce || { name: item?.name || "" });
+    }
+    return aisleIcon(item?.aisle) || "🛒";
+  }
+
   function tile(item, onTap, done) {
     const n = norm(item.name).replace(/s$/, "");
     const fresh = item.aisle === "Fresh Produce";
@@ -1018,7 +1078,7 @@
     const icon = document.createElement("span");
     icon.className = "tile-icon";
     icon.setAttribute("aria-hidden", "true");
-    icon.textContent = fresh && known ? emojiOf(p || { name: item.name }) : known ? aisleIcon(item.aisle) : "🛒";
+    icon.append(emojiNode(resolveListGlyph(item, p), "emoji"));
     const name = document.createElement("span");
     name.className = "tile-name";
     name.textContent = item.name;

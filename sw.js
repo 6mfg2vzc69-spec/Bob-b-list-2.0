@@ -1,4 +1,4 @@
-const CACHE_NAME = "bobs-list-v2026.12.30-2";
+const CACHE_NAME = "bobs-list-v2026.12.30-5";
 
 // Core shell + data — install must succeed even if a non-critical asset fails.
 const CORE_ASSETS = [
@@ -18,13 +18,83 @@ const ICON_ASSETS = [
   "./icon-maskable-512.png"
 ];
 
+// Twemoji subset — optional; install still succeeds if one fails
+const EMOJI_ASSETS = [
+  "./icons/emoji/1f30d.svg",
+  "./icons/emoji/1f330.svg",
+  "./icons/emoji/1f331.svg",
+  "./icons/emoji/1f334.svg",
+  "./icons/emoji/1f336.svg",
+  "./icons/emoji/1f338.svg",
+  "./icons/emoji/1f33a.svg",
+  "./icons/emoji/1f33c.svg",
+  "./icons/emoji/1f33d.svg",
+  "./icons/emoji/1f33e.svg",
+  "./icons/emoji/1f33f.svg",
+  "./icons/emoji/1f343.svg",
+  "./icons/emoji/1f344.svg",
+  "./icons/emoji/1f345.svg",
+  "./icons/emoji/1f346.svg",
+  "./icons/emoji/1f347.svg",
+  "./icons/emoji/1f348.svg",
+  "./icons/emoji/1f349.svg",
+  "./icons/emoji/1f34a.svg",
+  "./icons/emoji/1f34b.svg",
+  "./icons/emoji/1f34c.svg",
+  "./icons/emoji/1f34d.svg",
+  "./icons/emoji/1f34e.svg",
+  "./icons/emoji/1f350.svg",
+  "./icons/emoji/1f351.svg",
+  "./icons/emoji/1f352.svg",
+  "./icons/emoji/1f353.svg",
+  "./icons/emoji/1f35e.svg",
+  "./icons/emoji/1f360.svg",
+  "./icons/emoji/1f383.svg",
+  "./icons/emoji/1f409.svg",
+  "./icons/emoji/1f41f.svg",
+  "./icons/emoji/1f4c4.svg",
+  "./icons/emoji/1f534.svg",
+  "./icons/emoji/1f5d3.svg",
+  "./icons/emoji/1f6d2.svg",
+  "./icons/emoji/1f7e0.svg",
+  "./icons/emoji/1f7e1.svg",
+  "./icons/emoji/1f7e2.svg",
+  "./icons/emoji/1f7e3.svg",
+  "./icons/emoji/1f951.svg",
+  "./icons/emoji/1f952.svg",
+  "./icons/emoji/1f954.svg",
+  "./icons/emoji/1f955.svg",
+  "./icons/emoji/1f957.svg",
+  "./icons/emoji/1f95b.svg",
+  "./icons/emoji/1f95d.svg",
+  "./icons/emoji/1f965.svg",
+  "./icons/emoji/1f966.svg",
+  "./icons/emoji/1f96b.svg",
+  "./icons/emoji/1f96c.svg",
+  "./icons/emoji/1f96d.svg",
+  "./icons/emoji/1f9c3.svg",
+  "./icons/emoji/1f9c4.svg",
+  "./icons/emoji/1f9c5.svg",
+  "./icons/emoji/1f9e1.svg",
+  "./icons/emoji/1f9fa.svg",
+  "./icons/emoji/1f9fd.svg",
+  "./icons/emoji/1fad0.svg",
+  "./icons/emoji/1fad1.svg",
+  "./icons/emoji/1fad8.svg",
+  "./icons/emoji/1fada.svg",
+  "./icons/emoji/1fadb.svg",
+  "./icons/emoji/2618.svg",
+  "./icons/emoji/26aa.svg",
+  "./icons/emoji/2744.svg"
+];
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       await cache.addAll(CORE_ASSETS);
       await Promise.all(
-        ICON_ASSETS.map((url) =>
+        [...ICON_ASSETS, ...EMOJI_ASSETS].map((url) =>
           cache.add(url).catch((err) => {
             console.warn("[sw] optional asset failed:", url, err);
           })

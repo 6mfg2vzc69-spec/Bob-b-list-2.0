@@ -202,9 +202,17 @@ a{color:inherit}
 }
 
 .hero-fruit{
-  font-size:3.5rem;
   flex:0 0 auto;
   filter:drop-shadow(0 5px 4px #789b6944);
+  width:3.5rem;
+  height:3.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-fruit .emoji{
+  width:3.5rem;
+  height:3.5rem;
 }
 
 .eyebrow{
@@ -358,7 +366,15 @@ a{color:inherit}
   flex:0 0 auto;
   margin-top:2px;
   width:2rem;
+  height:2rem;
   text-align:center;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.card-emoji .emoji{
+  width:1.7rem;
+  height:1.7rem;
 }
 
 .card-main{
@@ -1342,7 +1358,8 @@ dialog.sheet::backdrop{
 .tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:116px;padding:10px 6px;border:1px solid rgba(0,0,0,.06);border-radius:18px;background:var(--pale);color:var(--ink);text-align:center}
 .tile:active{transform:scale(.97)}
-.tile-icon{font-size:2.2rem;line-height:1}
+.tile-icon{font-size:2.2rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem}
+.tile-icon .emoji{width:2.2rem;height:2.2rem}
 .tile-name{font-size:.8rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .tile-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
 .tile-chips .mini-badge{font-size:.58rem;padding:2px 6px;background:rgba(255,255,255,.75)}
@@ -1351,7 +1368,8 @@ dialog.sheet::backdrop{
 .tile.ticked .tile-icon,.tile.ticked .tile-chips{filter:grayscale(1);opacity:.55}
 .list-view .tile-grid{grid-template-columns:1fr;gap:5px}
 .list-view .tile{flex-direction:row;justify-content:flex-start;text-align:left;min-height:52px;gap:10px;padding:8px 12px;border-radius:12px}
-.list-view .tile-icon{font-size:1.4rem}
+.list-view .tile-icon{font-size:1.4rem;width:1.6rem;height:1.6rem}
+.list-view .tile-icon .emoji{width:1.4rem;height:1.4rem}
 .list-view .tile-name{flex:1}
 @media(min-width:600px){.grid-view .tile-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
@@ -1371,3 +1389,32 @@ dialog.sheet::backdrop{
 
 .data-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .data-actions button{flex:1;min-height:44px;border:1px solid #e3daee;border-radius:12px;background:var(--paper);color:var(--purple-dark);font-size:.75rem;font-weight:700}
+
+
+/* Twemoji */
+img.emoji{
+  display:inline-block;
+  width:1.25em;
+  height:1.25em;
+  vertical-align:-0.2em;
+  object-fit:contain;
+  pointer-events:none;
+}
+.emoji-fallback{font-style:normal}
+.nav-tab > span:first-child,
+.nav-icon-wrap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:1.4rem;
+}
+.nav-tab .emoji{width:1.35rem;height:1.35rem}
+.more-menu > button > span:first-child{
+  display:inline-flex;
+  width:1.75rem;
+  height:1.75rem;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+}
+.more-menu .emoji{width:1.5rem;height:1.5rem}
