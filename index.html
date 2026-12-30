@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FCF9F4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bob’s List">
+<meta name="description" content="A thoughtful UK seasonal produce and grocery buying guide.">
+<title>Bob’s List — Buy well, in season</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="app-header">
+  <a class="brand-row" href="#" aria-label="Bob’s List home" data-home>
+    <img class="brand-mark" src="./apple-touch-icon-180.png" alt="">
+    <span>
+      <strong class="brand-title">Bob’s List</strong>
+      <small class="brand-subtitle">Buy well. Eat seasonally.</small>
+    </span>
+  </a>
+  <div class="header-actions">
+    <label class="month-control">
+      <span class="sr-only">Choose month</span>
+      <select id="monthSelect" class="month-select"></select>
+    </label>
+  </div>
+</header>
+
+<main class="main-content">
+  <!-- SEASON -->
+  <section id="seasonScreen" class="screen active">
+    <div class="hero">
+      <div>
+        <p class="eyebrow" id="seasonEyebrow">THE SEASONAL EDIT</p>
+        <h1 id="seasonHeading">What’s good this month?</h1>
+        <p id="seasonIntro">Seasonal UK produce, plus well-timed imports worth looking out for.</p>
+      </div>
+      <div class="hero-fruit" aria-hidden="true">🍊</div>
+    </div>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">EXPLORE THE PRODUCE</p>
+        <h2>In season</h2>
+      </div>
+      <div class="season-tools">
+        <span id="seasonCount" class="count-label"></span>
+        <button id="restoreHiddenBtn" class="text-btn hidden" type="button">Restore hidden</button>
+      </div>
+    </div>
+    <label class="search-wrap">
+      <span aria-hidden="true">⌕</span>
+      <input id="produceSearch" type="search" placeholder="Search fruit, vegetables, herbs…" autocomplete="off">
+    </label>
+    <div class="filter-strip" id="filterStrip" role="group" aria-label="Produce filters">
+      <button class="filter-pill active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-pill" data-filter="peak" aria-pressed="false">Peak now</button>
+      <button class="filter-pill" data-filter="uk" aria-pressed="false">UK season</button>
+      <button class="filter-pill" data-filter="fruit" aria-pressed="false">Fruit</button>
+      <button class="filter-pill" data-filter="vegetable" aria-pressed="false">Vegetables</button>
+      <button class="filter-pill" data-filter="organic" aria-pressed="false">Organic priority</button>
+    </div>
+    <div id="produceGrid" class="produce-grid"></div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guideScreen" class="screen">
+    <div class="page-intro">
+      <p class="eyebrow">THE MONTHLY BUYING GUIDE</p>
+      <h1>Shop with the season.</h1>
+      <p>Start with what is naturally being harvested, then compare origins and growing methods. Local is not automatically lower-impact if it is grown out of season in a heated greenhouse.</p>
+    </div>
+    <div class="guide-summary" id="guideSummary"></div>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">MONTH BY MONTH</p>
+        <h2>Seasonal calendar</h2>
+      </div>
+    </div>
+    <div class="month-grid" id="monthGrid"></div>
+    <div class="method-note">
+      <strong>How to read this guide</strong>
+      <p>“Peak” and “in season” describe broad availability, not a guarantee of a particular retailer’s stock. Stored, protected and field-grown crops are not interchangeable. Origin leads require checking against the pack label.</p>
+    </div>
+  </section>
+
+  <!-- ORGANIC -->
+  <section id="organicScreen" class="screen">
+    <div class="page-intro">
+      <p class="eyebrow">ORGANIC BUYING PRIORITIES</p>
+      <h1>Where is organic worth prioritising?</h1>
+      <p>Use organic priorities as a way to allocate your budget, not as a safety verdict. Residue detection, legal limits and health risk are different measures.</p>
+    </div>
+    <div class="organic-key">
+      <span class="priority-dot high"></span>
+      <div><b>Higher priority</b><small>Included in PAN UK’s 2026 multiple-residue priority list.</small></div>
+    </div>
+    <div class="organic-key">
+      <span class="priority-dot moderate"></span>
+      <div><b>Not specifically ranked</b><small>Insufficient basis to call it low-residue or pesticide-free.</small></div>
+    </div>
+    <div class="organic-key">
+      <span class="priority-dot unknown"></span>
+      <div><b>Evidence limited</b><small>Not enough product-specific monitoring to make a confident comparison.</small></div>
+    </div>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PURCHASING PRIORITIES</p>
+        <h2>Organic shortlist</h2>
+      </div>
+      <span class="count-label" id="organicCount"></span>
+    </div>
+    <div class="organic-list" id="organicList"></div>
+    <div class="method-note">
+      <strong>Important context</strong>
+      <p>Organic farming is not pesticide-free. Government maximum residue limit exceedances are not automatically evidence of harm. Organic also has wider soil, biodiversity and farming-system considerations that are not captured by residue statistics alone.</p>
+    </div>
+  </section>
+
+  <!-- ORIGINS -->
+  <section id="originsScreen" class="screen">
+    <div class="page-intro">
+      <p class="eyebrow">PROVENANCE &amp; SOURCING</p>
+      <h1>Where is it coming from?</h1>
+      <p>Trade data tells us which countries supply the UK. It does not tell us which country has the best flavour, farming practices or environmental performance.</p>
+    </div>
+    <label class="search-wrap">
+      <span aria-hidden="true">⌕</span>
+      <input id="originSearch" type="search" placeholder="Find a produce item…" autocomplete="off">
+    </label>
+    <div class="origin-explainer">
+      <b>Three things to keep separate</b>
+      <p><span>1</span> Harvest season: when the crop is naturally available.</p>
+      <p><span>2</span> UK supply: countries recorded in import data.</p>
+      <p><span>3</span> Best choice: depends on region, production method, water, freight and quality evidence.</p>
+    </div>
+    <div id="originList" class="origin-list"></div>
+  </section>
+
+  <!-- LIST -->
+  <section id="listScreen" class="screen">
+    <div class="page-intro compact">
+      <p class="eyebrow">YOUR WEEKLY SHOP</p>
+      <h1>My shopping list</h1>
+      <p>Add seasonal produce or your regular staples. Tick things off as you shop.</p>
+    </div>
+    <div class="list-bar">
+      <button id="openAddBtn" type="button" class="btn-primary">+ Add</button>
+      <div class="view-toggle" role="group" aria-label="List layout">
+        <button type="button" data-view="grid">Grid</button><button type="button" data-view="list">List</button>
+      </div>
+    </div>
+    <div class="list-actions">
+      <button id="regularsBtn" type="button">★ Regulars</button>
+      <button id="pasteBtn" type="button">Paste list</button>
+    </div>
+    <dialog id="addSheet" class="sheet">
+      <div class="sheet-head"><h2>Add to list</h2><form method="dialog"><button type="submit">Done</button></form></div>
+      <form id="quickAddForm" autocomplete="off">
+        <div class="autocomplete-wrap">
+          <input id="quickAddInput" type="text" placeholder="Search or type any item" aria-label="Add a grocery item" aria-controls="suggestionList" aria-expanded="false">
+          <div id="suggestionList" class="suggestion-list" role="listbox" hidden></div>
+        </div>
+        <input id="quickAddAisle" type="hidden" value="">
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+      <p id="addStatus" role="status"></p>
+    </dialog>
+
+    <dialog id="regularsSheet" class="sheet">
+      <div class="sheet-head">
+        <h2>Regulars</h2>
+        <form method="dialog"><button type="submit">Done</button></form>
+      </div>
+      <div id="staplesChips"></div>
+    </dialog>
+
+    <dialog id="pasteSheet" class="sheet">
+      <div class="sheet-head">
+        <h2>Paste list</h2>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </div>
+      <textarea id="pasteText" rows="6" aria-label="Paste your list" placeholder="Paste a message here: one item per line, or separated by commas"></textarea>
+      <div id="pasteRows"></div>
+      <button id="pasteGo" type="button" class="btn-primary">Check list</button>
+    </dialog>
+
+    <div class="list-meta-bar">
+      <span id="listSummary" class="count-label">Your list is empty</span>
+      <button id="clearTickedBtn" class="text-btn hidden" type="button">Clear ticked</button>
+    </div>
+    <div id="listGroups" class="list-groups"></div>
+  </section>
+
+  <section id="moreScreen" class="screen">
+    <div class="page-intro compact"><h1>More</h1></div>
+    <div class="more-menu">
+      <button type="button" data-screen="guideScreen"><span>🗓</span><span><b>Monthly guide</b><small>What’s in season, month by month</small></span></button>
+      <button type="button" data-screen="organicScreen"><span>🌱</span><span><b>Organic priorities</b><small>Where to spend on organic</small></span></button>
+      <button type="button" data-screen="originsScreen"><span>🌍</span><span><b>Origins</b><small>Where produce comes from</small></span></button>
+      <button type="button" data-screen="sourcesScreen"><span>📄</span><span><b>Evidence</b><small>Sources and their limits</small></span></button>
+    </div>
+    <div class="method-note">
+      <strong>Share and back up your list</strong>
+      <div class="data-actions">
+        <button id="shareListBtn" type="button">Send list</button>
+        <button id="exportBtn" type="button">Save backup</button>
+        <button id="importBtn" type="button">Import file</button>
+      </div>
+      <input id="importFile" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+      <p>Send list shares what’s left to buy as plain text. A backup also keeps aisles and ticks. Importing adds to your list and never deletes from it.</p>
+    </div>
+    <div class="method-note">
+      <strong>Version <span id="appVersion"></span></strong>
+      <p>Split data: grocery.json + seasonality.json loaded before app.js.</p>
+      <button id="updateBtn" class="text-btn" type="button">Check for update</button>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="sourcesScreen" class="screen">
+    <div class="page-intro">
+      <p class="eyebrow">TRANSPARENCY</p>
+      <h1>Evidence, not guesswork.</h1>
+      <p>Every recommendation has limits. These are the principal sources used in the current research dataset.</p>
+    </div>
+    <div class="source-status">
+      <b>Research status: draft</b>
+      <p>Seasonal calendars and national trade data are useful baselines. They do not verify a live retailer’s supplier or the specific growing method of an individual pack.</p>
+    </div>
+    <div id="sourceList" class="source-list"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Primary navigation">
+  <button class="nav-tab active" data-screen="seasonScreen" type="button"><span>🍊</span><small>Season</small></button>
+  <button class="nav-tab" data-screen="listScreen" type="button">
+    <span class="nav-icon-wrap">🧺<i id="navBadge" class="nav-badge hidden">0</i></span>
+    <small>My list</small>
+  </button>
+  <button class="nav-tab" data-screen="moreScreen" type="button"><span>☰</span><small>More</small></button>
+</nav>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+  (async () => {
+    const toastEl = document.getElementById("toast");
+    const showError = (msg) => {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+    };
+
+    try {
+      const [groceryRes, seasonalityRes] = await Promise.all([
+        fetch("./data/grocery.json", { cache: "no-cache" }),
+        fetch("./data/seasonality.json", { cache: "no-cache" })
+      ]);
+      if (!groceryRes.ok || !seasonalityRes.ok) {
+        throw new Error("Failed to fetch split data files");
+      }
+      const [grocery, seasonality] = await Promise.all([
+        groceryRes.json(),
+        seasonalityRes.json()
+      ]);
+
+      window.BOBS_DATA = {
+        ...seasonality,
+        meta: { ...(seasonality.meta || {}), ...(grocery.meta || {}) },
+        months: grocery.months,
+        aisles: grocery.aisles,
+        staples: grocery.staples
+      };
+
+      const appScript = document.createElement("script");
+      appScript.src = "./app.js";
+      document.body.appendChild(appScript);
+    } catch (err) {
+      console.error("Bob's List data load error:", err);
+      showError("Could not load data files. Check connection and retry.");
+    }
+  })();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (refreshing) return;
+      refreshing = true;
+      const t = document.getElementById("toast");
+      if (t) {
+        t.textContent = "Update ready — reloading…";
+        t.classList.add("show");
+      }
+      setTimeout(() => location.reload(), 600);
+    });
+  }
+</script>
+</body>
+</html>

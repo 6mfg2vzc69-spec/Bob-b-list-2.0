@@ -1,0 +1,17 @@
+record_type,name,aisle,sort_order
+aisle,Fresh Produce,Fresh Produce,1
+aisle,Bakery,Bakery,2
+aisle,Chilled & Dairy,Chilled & Dairy,3
+aisle,Meat & Fish,Meat & Fish,4
+aisle,Freezer,Freezer,5
+aisle,Cupboard,Cupboard,6
+aisle,Drinks,Drinks,7
+aisle,Household,Household,8
+aisle,Other,Other,9
+staple,Semi-skimmed milk,Chilled & Dairy,1
+staple,Free-range eggs,Chilled & Dairy,2
+staple,Greek yoghurt,Chilled & Dairy,3
+staple,Sourdough loaf,Bakery,4
+staple,Extra virgin olive oil,Cupboard,5
+staple,Tinned chopped tomatoes,Cupboard,6
+staple,Salted butter,Chilled & Dairy,7

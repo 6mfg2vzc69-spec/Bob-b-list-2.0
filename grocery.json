@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "appName": "Bob's List",
+    "version": "2.0.0",
+    "lastReviewed": "2026-12-28"
+  },
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "aisles": [
+    "Fresh Produce",
+    "Bakery",
+    "Chilled & Dairy",
+    "Meat & Fish",
+    "Freezer",
+    "Cupboard",
+    "Drinks",
+    "Household",
+    "Other"
+  ],
+  "staples": [
+    {
+      "name": "Semi-skimmed milk",
+      "aisle": "Chilled & Dairy"
+    },
+    {
+      "name": "Free-range eggs",
+      "aisle": "Chilled & Dairy"
+    },
+    {
+      "name": "Greek yoghurt",
+      "aisle": "Chilled & Dairy"
+    },
+    {
+      "name": "Sourdough loaf",
+      "aisle": "Bakery"
+    },
+    {
+      "name": "Extra virgin olive oil",
+      "aisle": "Cupboard"
+    },
+    {
+      "name": "Tinned chopped tomatoes",
+      "aisle": "Cupboard"
+    },
+    {
+      "name": "Salted butter",
+      "aisle": "Chilled & Dairy"
+    }
+  ]
+}
