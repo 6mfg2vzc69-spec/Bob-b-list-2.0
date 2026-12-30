@@ -2,6 +2,7 @@
   "use strict";
 
   const RAW = window.BOBS_DATA;
+  const GROCERY = window.BOBS_GROCERY || RAW;
   if (!RAW || !Array.isArray(RAW.produce)) {
     console.error("BOBS_DATA missing or invalid");
     return;
@@ -15,24 +16,24 @@
   let originSearch = "";
 
   const APP_VERSION = "2026.12.30-1";
-  const KEY = "bobs_list_state_v8";
-  const AISLE_ORDER = [
-    "Fresh Produce", "Bakery", "Chilled & Dairy", "Meat & Fish",
-    "Freezer", "Cupboard", "Drinks", "Household", "Other"
-  ];
-  const SUBCATEGORY_ORDER = {
-    "Fresh Produce": ["Fruit", "Berries", "Salad", "Vegetables", "Potatoes & Roots", "Herbs", "Exotic Produce"],
-    "Bakery": ["Bread", "Bakery & Cakes"],
-    "Chilled & Dairy": ["Milk & Cream", "Yoghurt", "Cheese", "Eggs", "Butter & Spreads", "Chilled Foods"],
-    "Meat & Fish": ["Meat", "Poultry", "Fish & Seafood", "Plant-based"],
-    "Freezer": ["Frozen Fruit & Vegetables", "Frozen Meals", "Frozen Desserts"],
-    "Cupboard": ["Rice & Grains", "Pasta & Noodles", "Tinned & Jarred", "Oils & Condiments", "Baking", "Dried Fruit & Nuts", "Snacks", "Breakfast"],
-    "Drinks": ["Water", "Juice", "Tea & Coffee", "Other Drinks"],
-    "Household": ["Cleaning", "Laundry", "Paper & Household", "Personal Care"],
-    "Other": ["Uncategorised"]
-  };
+  const KEY = "bobs_list_state_v4";
 
-  // Canonical id map for near-duplicates in the research dataset
+  const AISLE_ORDER = Array.isArray(GROCERY.aisles) && GROCERY.aisles.length
+    ? GROCERY.aisles
+    : [
+        "Fresh Produce", "Bakery", "Chilled & Dairy", "Meat & Fish",
+        "Freezer", "Cupboard", "Drinks", "Household", "Other"
+      ];
+  const SUBCATEGORY_ORDER = GROCERY.subcategories || {};
+  const EXTRA_CATALOGUE = Array.isArray(GROCERY.catalogue) ? GROCERY.catalogue : [];
+  const MONTHS = GROCERY.months || RAW.months || [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+  const SOURCES = RAW.meta?.sources || [];
+  const STAPLES = Array.isArray(GROCERY.staples) ? GROCERY.staples : (Array.isArray(RAW.staples) ? RAW.staples : []);
+
+  // Legacy ID migration map for older localStorage entries only
   const DUPES = {
     parsnips: "parsnip",
     pears: "pear",
@@ -63,7 +64,6 @@
         });
         continue;
       }
-      // Merge months carefully
       const months = { ...existing.months };
       for (const [k, val] of Object.entries(p.months || {})) {
         if (!months[k]) {
@@ -86,9 +86,6 @@
   }
 
   const PRODUCE = buildProduceList(RAW.produce);
-  const MONTHS = RAW.months || ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const SOURCES = RAW.meta?.sources || [];
-  const STAPLES = Array.isArray(RAW.staples) ? RAW.staples : [];
 
   // ---- State (with migration) ----
   let saved = { items: [], hiddenIds: [], aisleMap: {}, favourites: [], staples: [] };
@@ -147,90 +144,6 @@
   }
 
   // ---- Catalogue ----
-  const EXTRA_CATALOGUE = [
-    ["bananas","Bananas","Fresh Produce","Fruit",["banana"]],
-    ["blueberries","Blueberries","Fresh Produce","Berries",["blueberry"]],
-    ["green-grapes","Green Grapes","Fresh Produce","Fruit",["grapes","grape"]],
-    ["pears","Pears","Fresh Produce","Fruit",["pear","ripe pears","ripe and ready pears"]],
-    ["roasting-potatoes","Roasting Potatoes","Fresh Produce","Potatoes & Roots",["potatoes","roast potatoes","best potatoes"]],
-    ["carrots","Carrots","Fresh Produce","Potatoes & Roots",["carrot"]],
-    ["onions","Brown Onions","Fresh Produce","Vegetables",["onions","onion"]],
-    ["red-onions","Red Onions","Fresh Produce","Vegetables",["red onion"]],
-    ["garlic","Garlic","Fresh Produce","Vegetables",["garlic bulbs"]],
-    ["broccoli","Broccoli","Fresh Produce","Vegetables",["broccoli florets"]],
-    ["spinach","Spinach","Fresh Produce","Salad",["baby spinach"]],
-    ["lettuce","Lettuce","Fresh Produce","Salad",["lettuce leaves"]],
-    ["cucumber","Cucumber","Fresh Produce","Salad",["cucumbers"]],
-    ["lemons","Lemons","Fresh Produce","Fruit",["lemon"]],
-    ["limes","Limes","Fresh Produce","Fruit",["lime"]],
-    ["oranges","Oranges","Fresh Produce","Fruit",["orange"]],
-    ["avocados","Avocados","Fresh Produce","Fruit",["avocado"]],
-    ["fresh-basil","Fresh Basil","Fresh Produce","Herbs",["basil"]],
-    ["fresh-coriander","Fresh Coriander","Fresh Produce","Herbs",["coriander","cilantro"]],
-    ["white-bread","White Bread","Bakery","Bread",["loaf of white bread"]],
-    ["wholemeal-bread","Wholemeal Bread","Bakery","Bread",["wholemeal loaf"]],
-    ["bagels","Bagels","Bakery","Bread",["bagel"]],
-    ["wraps","Tortilla Wraps","Bakery","Bread",["wraps","tortilla"]],
-    ["croissants","Croissants","Bakery","Bakery & Cakes",["croissant"]],
-    ["whole-milk","Whole Milk","Chilled & Dairy","Milk & Cream",["full fat milk","milk"]],
-    ["semi-skimmed-milk","Semi-skimmed Milk","Chilled & Dairy","Milk & Cream",["semi skimmed milk"]],
-    ["skimmed-milk","Skimmed Milk","Chilled & Dairy","Milk & Cream",["skimmed milk"]],
-    ["oat-milk","Oat Milk","Chilled & Dairy","Milk & Cream",["oat drink"]],
-    ["cheddar","Cheddar Cheese","Chilled & Dairy","Cheese",["cheddar"]],
-    ["mozzarella","Mozzarella","Chilled & Dairy","Cheese",["mozzarella cheese"]],
-    ["eggs","Free-range Eggs","Chilled & Dairy","Eggs",["eggs","egg"]],
-    ["butter","Salted Butter","Chilled & Dairy","Butter & Spreads",["butter"]],
-    ["cream-cheese","Cream Cheese","Chilled & Dairy","Cheese",["soft cheese"]],
-    ["hummus","Hummus","Chilled & Dairy","Chilled Foods",["houmous"]],
-    ["chicken-breast","Chicken Breast","Meat & Fish","Poultry",["chicken breasts","chicken"]],
-    ["minced-beef","Beef Mince","Meat & Fish","Meat",["mince","minced beef"]],
-    ["salmon","Salmon Fillets","Meat & Fish","Fish & Seafood",["salmon"]],
-    ["tuna-steaks","Tuna Steaks","Meat & Fish","Fish & Seafood",["tuna"]],
-    ["sausages","Sausages","Meat & Fish","Meat",["sausage"]],
-    ["tofu","Tofu","Meat & Fish","Plant-based",["firm tofu"]],
-    ["frozen-peas","Frozen Peas","Freezer","Frozen Fruit & Vegetables",["peas"]],
-    ["frozen-berries","Frozen Mixed Berries","Freezer","Frozen Fruit & Vegetables",["frozen berries"]],
-    ["frozen-spinach","Frozen Spinach","Freezer","Frozen Fruit & Vegetables",[]],
-    ["ice-cream","Ice Cream","Freezer","Frozen Desserts",["icecream"]],
-    ["basmati-rice","Basmati Rice","Cupboard","Rice & Grains",["rice","basmati"]],
-    ["brown-rice","Brown Rice","Cupboard","Rice & Grains",[]],
-    ["penne","Penne Pasta","Cupboard","Pasta & Noodles",["penne past","pasta","penne pasta"]],
-    ["spaghetti","Spaghetti","Cupboard","Pasta & Noodles",["spagetti"]],
-    ["noodles","Noodles","Cupboard","Pasta & Noodles",["egg noodles"]],
-    ["chickpeas","Chickpeas","Cupboard","Tinned & Jarred",["chick pea","garbanzo beans"]],
-    ["kidney-beans","Kidney Beans","Cupboard","Tinned & Jarred",["red kidney beans"]],
-    ["chopped-tomatoes","Tinned Chopped Tomatoes","Cupboard","Tinned & Jarred",["tinned tomatoes","chopped tomatoes"]],
-    ["tomato-puree","Tomato Purée","Cupboard","Tinned & Jarred",["tomato paste"]],
-    ["coconut-milk","Coconut Milk","Cupboard","Tinned & Jarred",[]],
-    ["olive-oil","Extra Virgin Olive Oil","Cupboard","Oils & Condiments",["olive oil","evoo"]],
-    ["rapeseed-oil","Rapeseed Oil","Cupboard","Oils & Condiments",[]],
-    ["soy-sauce","Soy Sauce","Cupboard","Oils & Condiments",["soya sauce"]],
-    ["balsamic-vinegar","Balsamic Vinegar","Cupboard","Oils & Condiments",[]],
-    ["plain-flour","Plain Flour","Cupboard","Baking",["flour"]],
-    ["self-raising-flour","Self-raising Flour","Cupboard","Baking",["self raising flour"]],
-    ["caster-sugar","Caster Sugar","Cupboard","Baking",["sugar"]],
-    ["bicarbonate","Bicarbonate of Soda","Cupboard","Baking",["bicarb","baking soda"]],
-    ["walnuts","Walnuts","Cupboard","Dried Fruit & Nuts",["walnut pieces"]],
-    ["almonds","Almonds","Cupboard","Dried Fruit & Nuts",["almond"]],
-    ["peanut-butter","Peanut Butter","Cupboard","Breakfast",[]],
-    ["porridge-oats","Porridge Oats","Cupboard","Breakfast",["oats"]],
-    ["cornflakes","Cornflakes","Cupboard","Breakfast",["corn flakes"]],
-    ["crisps","Crisps","Cupboard","Snacks",["crisps"]],
-    ["hula-hoops","Hula Hoops","Cupboard","Snacks",["hula hoops crisps"]],
-    ["still-water","Still Water","Drinks","Water",["water"]],
-    ["orange-juice","Orange Juice","Drinks","Juice",[]],
-    ["apple-juice","Apple Juice","Drinks","Juice",[]],
-    ["tea-bags","Tea Bags","Drinks","Tea & Coffee",["tea"]],
-    ["coffee","Ground Coffee","Drinks","Tea & Coffee",["coffee"]],
-    ["washing-up-liquid","Washing-up Liquid","Household","Cleaning",["washing up liquid"]],
-    ["dishwasher-tablets","Dishwasher Tablets","Household","Cleaning",[]],
-    ["laundry-detergent","Laundry Detergent","Household","Laundry",["washing powder","washing liquid"]],
-    ["toilet-roll","Toilet Roll","Household","Paper & Household",["toilet paper"]],
-    ["kitchen-roll","Kitchen Roll","Household","Paper & Household",[]],
-    ["bin-bags","Bin Bags","Household","Cleaning",["rubbish bags"]],
-    ["toothpaste","Toothpaste","Household","Personal Care",[]]
-  ];
-
   function makeCatalogue() {
     const map = new Map();
     const add = (id, name, aisle, subcategory, aliases = [], produceId = null, isStaple = false) => {
@@ -270,7 +183,10 @@
       )
     );
 
-    EXTRA_CATALOGUE.forEach((x) => add(x[0], x[1], x[2], x[3], x[4]));
+    EXTRA_CATALOGUE.forEach((x) => {
+      if (Array.isArray(x)) add(x[0], x[1], x[2], x[3], x[4] || []);
+      else add(x.id, x.name, x.aisle, x.subcategory, x.aliases || []);
+    });
     return [...map.values()];
   }
 
@@ -294,7 +210,7 @@
       };
     });
 
-  // Deduplicate after migration (e.g. both "pear" and "pears" saved historically).
+  // Deduplicate after migration
   {
     const seen = new Map();
     const deduped = [];
@@ -463,40 +379,17 @@
 
   // ---- Emoji / colour helpers ----
   const EMOJI = [
-    [/pineapple/, "🍍"],
-    [/watermelon/, "🍉"],
-    [/sweet potato/, "🍠"],
-    [/potato/, "🥔"],
-    [/peach|nectarine/, "🍑"],
-    [/apple/, "🍎"],
-    [/pear$/, "🍐"],
-    [/strawberr|raspberr|loganberr|tayberr/, "🍓"],
-    [/blackberr|elderberr/, "🫐"],
-    [/blueberr|currant|damson|plum/, "🫐"],
-    [/cherr/, "🍒"],
-    [/grape(?!fruit)/, "🍇"],
-    [/banana|plantain/, "🍌"],
-    [/mango/, "🥭"],
-    [/avocado/, "🥑"],
-    [/kiwi/, "🥝"],
-    [/melon/, "🍈"],
-    [/coconut/, "🥥"],
-    [/lemon|lime/, "🍋"],
-    [/orange|clementine|mandarin|grapefruit/, "🍊"],
-    [/tomato/, "🍅"],
-    [/carrot/, "🥕"],
-    [/broccoli|cauliflower/, "🥦"],
-    [/mushroom/, "🍄"],
-    [/garlic/, "🧄"],
-    [/onion|shallot/, "🧅"],
-    [/chilli/, "🌶️"],
-    [/pepper/, "🫑"],
-    [/cucumber|courgette/, "🥒"],
-    [/aubergine/, "🍆"],
-    [/sweetcorn/, "🌽"],
-    [/chestnut/, "🌰"],
-    [/ginger/, "🫚"],
-    [/\bpea\b|bean|mangetout/, "🫛"]
+    [/pineapple/, "🍍"], [/watermelon/, "🍉"], [/sweet potato/, "🍠"], [/potato/, "🥔"],
+    [/peach|nectarine/, "🍑"], [/apple/, "🍎"], [/pear$/, "🍐"],
+    [/strawberr|raspberr|loganberr|tayberr/, "🍓"], [/blackberr|elderberr/, "🫐"],
+    [/blueberr|currant|damson|plum/, "🫐"], [/cherr/, "🍒"], [/grape(?!fruit)/, "🍇"],
+    [/banana|plantain/, "🍌"], [/mango/, "🥭"], [/avocado/, "🥑"], [/kiwi/, "🥝"],
+    [/melon/, "🍈"], [/coconut/, "🥥"], [/lemon|lime/, "🍋"],
+    [/orange|clementine|mandarin|grapefruit/, "🍊"], [/tomato/, "🍅"], [/carrot/, "🥕"],
+    [/broccoli|cauliflower/, "🥦"], [/mushroom/, "🍄"], [/garlic/, "🧄"],
+    [/onion|shallot/, "🧅"], [/chilli/, "🌶️"], [/pepper/, "🫑"],
+    [/cucumber|courgette/, "🥒"], [/aubergine/, "🍆"], [/sweetcorn/, "🌽"],
+    [/chestnut/, "🌰"], [/ginger/, "🫚"], [/\bpea\b|bean|mangetout/, "🫛"]
   ];
 
   function kindOf(p) {
@@ -1246,7 +1139,6 @@
       if (/\.json$/i.test(file.name)) return toast("That backup is damaged");
     }
     if (!data) {
-      // Plain text: review it in the paste sheet before adding
       showScreen("listScreen");
       resetPaste();
       $("pasteText").value = text;
@@ -1293,7 +1185,6 @@
     $("pasteText")?.addEventListener("input", resetPaste);
     $("pasteGo")?.addEventListener("click", submitPaste);
 
-    // Single listener for every data-screen control (nav tabs + Evidence shortcut).
     document.querySelectorAll("[data-screen]").forEach((b) =>
       b.addEventListener("click", () => showScreen(b.dataset.screen))
     );
