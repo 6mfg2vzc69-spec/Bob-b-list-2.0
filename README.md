@@ -1,8 +1,8 @@
-# Bob’s List — Split Data PWA (v2026.12.30-5)
+# Bob’s List — Split Data PWA (v2026.12.30-9)
 
 ## Structure
 - `index.html` — Fetches `./data/grocery.json` and `./data/seasonality.json` in parallel, builds `window.BOBS_DATA`, then loads `./app.js`.
-- `sw.js` — Precaches core assets under `bobs-list-v2026.12.30-5`. Network-first for HTML/JS/CSS; stale-while-revalidate for data + icons.
+- `sw.js` — Precaches core assets under `bobs-list-v2026.12.30-9`. Network-first for HTML/JS/CSS; stale-while-revalidate for data + icons.
 - `manifest.json` — PWA manifest.
 - `data/grocery.json` — Aisles (with icon + colours), months, staples, catalogue, subcategory order, organic labels, metadata.
 - `data/seasonality.json` — Produce catalog (with `group`, `kind`, `emoji`, `hue`, `subcategory`, month entries including `ukSeason`) and research sources.
@@ -33,8 +33,12 @@ Open `http://localhost:8000`.
 ## Icons (Twemoji)
 Produce and aisle icons use a **self-hosted subset** of [Twemoji](https://github.com/jdecked/twemoji) (jdecked community fork), licensed under **CC-BY 4.0**. Copyright © Twitter, Inc. and other contributors. Unicode code points stay in the JSON; the UI renders SVGs from `icons/emoji/` with a text fallback so list rows never show a blank icon.
 
-### Adding a new produce emoji
-1. Set `emoji` on the item in `data/seasonality.json`.
-2. Add the matching SVG from jdecked/twemoji into `icons/emoji/{codepoints}.svg` (omit U+FE0F; e.g. 🍎 → `1f34e.svg`).
-3. Append that path to `EMOJI_ASSETS` in `sw.js` (or regenerate the list from the folder).
-4. Bump `CACHE_NAME` / `APP_VERSION` / JSON `meta.version` together.
+### Adding or replacing a produce icon
+1. Add or replace `icons/produce/{id}.svg` (name must match the produce `id`).
+2. Optional: set `"emoji": "🍎"` as Unicode fallback and/or `"icon": "produce/{id}"`.
+3. Optional Twemoji fallback: keep a copy under `icons/emoji/{codepoints}.svg`.
+4. Ensure `sw.js` precache lists include the new file (or regenerate from `icons/`).
+5. Bump `CACHE_NAME` / `APP_VERSION` / JSON `meta.version` together.
+
+**Icons:** Microsoft [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT), served from self-hosted SVGs under `icons/produce|aisle|ui`.  
+Twemoji subset under `icons/emoji/` remains as a last-resort fallback (CC-BY 4.0, jdecked/Twemoji).

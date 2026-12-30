@@ -15,7 +15,7 @@
   let search = "";
   let originSearch = "";
 
-  const APP_VERSION = "2026.12.30-5";
+  const APP_VERSION = "2026.12.30-9";
   const KEY = "bobs_list_state_v4";
 
   const AISLE_DEFS = Array.isArray(GROCERY.aisles) && GROCERY.aisles.length
@@ -183,21 +183,28 @@
       )
     );
 
-    STAPLES.forEach((x, i) =>
+    STAPLES.forEach((x, i) => {
+      const sid = x.id || ("staple-" + i);
       add(
-        "staple-" + i,
+        sid,
         x.name,
         x.aisle,
         x.aisle === "Bakery" ? "Bread" : x.aisle === "Cupboard" ? "Oils & Condiments" : "Chilled Foods",
         [],
         null,
         true
-      )
-    );
+      );
+      const row = map.get(sid);
+      if (row && x.icon) row.icon = x.icon;
+    });
 
     EXTRA_CATALOGUE.forEach((x) => {
       if (Array.isArray(x)) add(x[0], x[1], x[2], x[3], x[4] || []);
-      else add(x.id, x.name, x.aisle, x.subcategory, x.aliases || []);
+      else {
+        add(x.id, x.name, x.aisle, x.subcategory, x.aliases || []);
+        const row = map.get(x.id);
+        if (row && x.icon) row.icon = x.icon;
+      }
     });
     return [...map.values()];
   }
@@ -422,13 +429,52 @@
   }
 
   /**
-   * Render a Twemoji <img>, falling back to Unicode text on error or missing file.
-   * Never returns an empty node — uses 🛒 if glyph is blank.
+   * Resolve icon URL candidates (semantic first, then Twemoji, never blank).
+   * Semantic paths: produce/{id}, aisle/{id}, ui/{name}, or explicit "produce/apple".
    */
-  function emojiNode(emoji, className = "emoji") {
-    const glyph = emoji || "🛒";
-    const file = twemojiFile(glyph);
-    if (!file) {
+  function iconCandidates(spec) {
+    const out = [];
+    if (!spec) return out;
+    if (typeof spec === "string") {
+      if (spec.includes("/")) {
+        out.push("./icons/" + spec.replace(/^icons\//, "") + (spec.endsWith(".svg") ? "" : ".svg"));
+      } else if (/^[a-z0-9-]+$/i.test(spec)) {
+        out.push("./icons/produce/" + spec + ".svg");
+        out.push("./icons/catalogue/" + spec + ".svg");
+        out.push("./icons/ui/" + spec + ".svg");
+      } else {
+        // Unicode emoji → Twemoji codepoint file
+        const f = twemojiFile(spec);
+        if (f) out.push("./icons/emoji/" + f);
+      }
+      return out;
+    }
+    // produce / catalogue / staple object
+    if (spec.icon) out.push(...iconCandidates(spec.icon));
+    if (spec.id) {
+      out.push("./icons/produce/" + spec.id + ".svg");
+      out.push("./icons/catalogue/" + spec.id + ".svg");
+    }
+    if (spec.catalogueItemId) {
+      out.push("./icons/catalogue/" + spec.catalogueItemId + ".svg");
+    }
+    if (spec.emoji) {
+      const f = twemojiFile(spec.emoji);
+      if (f) out.push("./icons/emoji/" + f);
+    }
+    return out;
+  }
+
+  /**
+   * Render icon <img> trying candidates in order; Unicode / 🛒 text fallback.
+   */
+  function emojiNode(spec, className = "emoji") {
+    const glyph =
+      (typeof spec === "string" && !spec.includes("/") && /[^a-z0-9-]/i.test(spec) && spec) ||
+      (spec && spec.emoji) ||
+      "🛒";
+    const candidates = iconCandidates(spec);
+    if (!candidates.length) {
       const span = document.createElement("span");
       span.className = className + " emoji-fallback";
       span.textContent = glyph;
@@ -437,20 +483,26 @@
     }
     const img = document.createElement("img");
     img.className = className;
-    img.src = "./icons/emoji/" + file;
     img.alt = "";
     img.draggable = false;
     img.loading = "lazy";
     img.decoding = "async";
     img.width = 32;
     img.height = 32;
+    let i = 0;
+    img.src = candidates[0];
     img.addEventListener("error", () => {
+      i += 1;
+      if (i < candidates.length) {
+        img.src = candidates[i];
+        return;
+      }
       const span = document.createElement("span");
       span.className = className + " emoji-fallback";
-      span.textContent = glyph;
+      span.textContent = glyph || "🛒";
       span.setAttribute("aria-hidden", "true");
       img.replaceWith(span);
-    }, { once: true });
+    });
     return img;
   }
 
@@ -473,7 +525,7 @@
     const icon = document.createElement("span");
     icon.className = "card-emoji";
     icon.setAttribute("aria-hidden", "true");
-    icon.append(emojiNode(emojiOf(p), "emoji"));
+    icon.append(emojiNode(p, "emoji"));
 
     const more = document.createElement("button");
     more.type = "button";
@@ -1048,18 +1100,27 @@
 
   /**
    * Icon resolution for list tiles / chips:
-   * produce emoji → aisle icon → shopping cart. Never blank.
+   * produce semantic icon → aisle semantic icon → Twemoji/cart. Never blank.
    */
   function resolveListGlyph(item, produce) {
-    if (produce?.emoji) return produce.emoji;
+    if (produce) return produce;
     if (item?.produceId) {
       const p = PRODUCE.find((x) => x.id === item.produceId);
-      if (p?.emoji) return p.emoji;
+      if (p) return p;
     }
-    if (item?.aisle === "Fresh Produce" || produce) {
-      return emojiOf(produce || { name: item?.name || "" });
-    }
-    return aisleIcon(item?.aisle) || "🛒";
+    // Catalogue / staple with semantic icon
+    const cat =
+      (item?.catalogueItemId && CATALOGUE.find((c) => c.id === item.catalogueItemId)) ||
+      (item?.name && CATALOGUE.find((c) => norm(c.name) === norm(item.name)));
+    if (cat?.icon) return cat;
+    if (cat?.id) return { id: cat.id, icon: "catalogue/" + cat.id };
+    if (item?.catalogueItemId) return { id: item.catalogueItemId, icon: "catalogue/" + item.catalogueItemId };
+    const aisle = item?.aisle;
+    const meta = aisle && AISLE_META[aisle];
+    if (meta?.iconFile) return meta.iconFile;
+    if (meta?.id) return "aisle/" + meta.id;
+    if (meta?.icon) return meta.icon;
+    return "🛒";
   }
 
   function tile(item, onTap, done) {
