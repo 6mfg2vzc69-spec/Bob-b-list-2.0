@@ -15,7 +15,7 @@
   let search = "";
   let originSearch = "";
 
-  const APP_VERSION = "2026.12.30-1";
+  const APP_VERSION = "2026.12.30-2";
   const KEY = "bobs_list_state_v4";
 
   const AISLE_ORDER = Array.isArray(GROCERY.aisles) && GROCERY.aisles.length
