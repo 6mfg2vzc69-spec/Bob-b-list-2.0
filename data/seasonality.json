@@ -1,7 +1,7 @@
 {
   "meta": {
     "appName": "Bob's List",
-    "version": "2026.12.30-2",
+    "version": "2026.12.30-5",
     "status": "research-backed-draft",
     "note": "UK seasonality and import origin evidence are separate. Month-specific origin leads supplied by the user remain unverified unless source evidence is explicitly attached. Import partner rankings are not quality rankings. Organic priority is not a health-risk score.",
     "methodology": "UK seasonality, UK import trade, pesticide monitoring and organic-system evidence are distinct datasets. Origin trade rankings are not quality or sustainability rankings. Unknown evidence is shown as unknown.",
@@ -633,7 +633,7 @@
       "evidenceNote": null,
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🫐",
+      "emoji": "🟣",
       "hue": [
         270,
         60
@@ -807,7 +807,7 @@
       "evidenceNote": null,
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🫐",
+      "emoji": "🔴",
       "hue": [
         355,
         80
@@ -851,7 +851,7 @@
       "evidenceNote": null,
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🫐",
+      "emoji": "🟣",
       "hue": [
         270,
         60
@@ -1048,7 +1048,7 @@
       "evidenceNote": null,
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🫐",
+      "emoji": "🟢",
       "hue": [
         35,
         40
@@ -1617,7 +1617,7 @@
       "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar.",
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🟣",
+      "emoji": "🌺",
       "hue": [
         270,
         60
@@ -1845,7 +1845,7 @@
       "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate.",
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🫐",
+      "emoji": "🟣",
       "hue": [
         300,
         60
@@ -1918,7 +1918,7 @@
       "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar.",
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🟡",
+      "emoji": "🍐",
       "hue": [
         35,
         40
@@ -2096,7 +2096,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🌿",
+      "emoji": "🥬",
       "hue": [
         340,
         80
@@ -2490,7 +2490,7 @@
       "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar.",
       "group": "herb",
       "kind": "leaf",
-      "emoji": "🌿",
+      "emoji": "🌾",
       "hue": [
         110,
         50
@@ -2527,7 +2527,7 @@
       "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar.",
       "group": "herb",
       "kind": "leaf",
-      "emoji": "🌿",
+      "emoji": "☘️",
       "hue": [
         110,
         50
@@ -2618,7 +2618,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🍃",
       "hue": [
         110,
         50
@@ -2849,7 +2849,7 @@
       "evidenceNote": "No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar.",
       "group": "herb",
       "kind": "leaf",
-      "emoji": "🌿",
+      "emoji": "🌰",
       "hue": [
         110,
         50
@@ -2895,7 +2895,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🌿",
+      "emoji": "🌱",
       "hue": [
         110,
         50
@@ -3174,7 +3174,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🫛",
+      "emoji": "🫘",
       "hue": [
         110,
         50
@@ -3782,7 +3782,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🥬",
+      "emoji": "🌱",
       "hue": [
         110,
         50
@@ -3876,7 +3876,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🥗",
       "hue": [
         110,
         50
@@ -4232,7 +4232,7 @@
       "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate.",
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🫛",
+      "emoji": "🫘",
       "hue": [
         110,
         50
@@ -4335,7 +4335,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🟢",
+      "emoji": "🌸",
       "hue": [
         42,
         55
@@ -4373,7 +4373,7 @@
       "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate. No UK month shown in the BDA seasonal calendar used here; UK production may still occur under protected cultivation or outside the calendar.",
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🫛",
+      "emoji": "🫘",
       "hue": [
         110,
         50
@@ -4465,7 +4465,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🟢",
+      "emoji": "🥔",
       "hue": [
         42,
         55
@@ -4534,7 +4534,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🥦",
       "hue": [
         110,
         50
@@ -4723,7 +4723,7 @@
       "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate.",
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🥗",
       "hue": [
         110,
         50
@@ -5400,7 +5400,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🟢",
+      "emoji": "🥦",
       "hue": [
         110,
         50
@@ -5650,7 +5650,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🥗",
       "hue": [
         110,
         50
@@ -5709,7 +5709,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🫛",
+      "emoji": "🫘",
       "hue": [
         110,
         50
@@ -5768,7 +5768,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🌿",
+      "emoji": "🌱",
       "hue": [
         110,
         50
@@ -5963,7 +5963,7 @@
       "evidenceNote": null,
       "group": "herb",
       "kind": "leaf",
-      "emoji": "🌿",
+      "emoji": "🍃",
       "hue": [
         110,
         50
@@ -6019,7 +6019,7 @@
       "evidenceNote": "PAN UK 2026 list is based on 2025 UK monitoring; relative purchasing priority only, not a risk estimate.",
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🍃",
       "hue": [
         110,
         50
@@ -6103,7 +6103,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🍃",
       "hue": [
         110,
         50
@@ -6504,7 +6504,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🍃",
       "hue": [
         110,
         50
@@ -6718,7 +6718,7 @@
       "evidenceNote": null,
       "group": "vegetable",
       "kind": "leaf",
-      "emoji": "🥬",
+      "emoji": "🥗",
       "hue": [
         110,
         50
@@ -7031,7 +7031,7 @@
       "evidenceConfidence": "Medium",
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🌿",
+      "emoji": "🥬",
       "hue": [
         340,
         80
@@ -7107,7 +7107,7 @@
       "evidenceConfidence": "Medium",
       "group": "vegetable",
       "kind": "veg",
-      "emoji": "🌿",
+      "emoji": "🌱",
       "hue": [
         110,
         50
@@ -7317,7 +7317,7 @@
       "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them.",
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🟣",
+      "emoji": "🌸",
       "hue": [
         340,
         80
@@ -7415,7 +7415,7 @@
       "notes": "Origin/month suggestions retained from supplied draft; verify retailer supply and harvest window before relying on them.",
       "group": "fruit",
       "kind": "fruit",
-      "emoji": "🟣",
+      "emoji": "🌺",
       "hue": [
         270,
         60
