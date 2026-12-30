@@ -2,7 +2,7 @@
   "use strict";
 
   const RAW = window.BOBS_DATA;
-  const GROCERY = window.BOBS_GROCERY || RAW;
+  const GROCERY = RAW;
   if (!RAW || !Array.isArray(RAW.produce)) {
     console.error("BOBS_DATA missing or invalid");
     return;
@@ -18,12 +18,21 @@
   const APP_VERSION = "2026.12.30-2";
   const KEY = "bobs_list_state_v4";
 
-  const AISLE_ORDER = Array.isArray(GROCERY.aisles) && GROCERY.aisles.length
-    ? GROCERY.aisles
+  const AISLE_DEFS = Array.isArray(GROCERY.aisles) && GROCERY.aisles.length
+    ? GROCERY.aisles.map((a) => (typeof a === "string" ? { name: a, icon: "🛒", colours: ["#eeebe6", "#8d8478"] } : a))
     : [
-        "Fresh Produce", "Bakery", "Chilled & Dairy", "Meat & Fish",
-        "Freezer", "Cupboard", "Drinks", "Household", "Other"
+        { name: "Fresh Produce", icon: "🥬", colours: ["#e3f3df", "#4e9a45"] },
+        { name: "Bakery", icon: "🍞", colours: ["#fff0cc", "#d99a12"] },
+        { name: "Chilled & Dairy", icon: "🥛", colours: ["#e0edff", "#3f7fd6"] },
+        { name: "Meat & Fish", icon: "🐟", colours: ["#ffe1e4", "#d65368"] },
+        { name: "Freezer", icon: "❄️", colours: ["#d9f4f4", "#1f9a9e"] },
+        { name: "Cupboard", icon: "🥫", colours: ["#fbe5d6", "#c4672f"] },
+        { name: "Drinks", icon: "🧃", colours: ["#eee3fb", "#8a5ac2"] },
+        { name: "Household", icon: "🧽", colours: ["#e5e9ef", "#66758c"] },
+        { name: "Other", icon: "🛒", colours: ["#eeebe6", "#8d8478"] }
       ];
+  const AISLE_ORDER = AISLE_DEFS.map((a) => a.name);
+  const AISLE_META = Object.fromEntries(AISLE_DEFS.map((a) => [a.name, a]));
   const SUBCATEGORY_ORDER = GROCERY.subcategories || {};
   const EXTRA_CATALOGUE = Array.isArray(GROCERY.catalogue) ? GROCERY.catalogue : [];
   const MONTHS = GROCERY.months || RAW.months || [
@@ -31,7 +40,13 @@
     "July","August","September","October","November","December"
   ];
   const SOURCES = RAW.meta?.sources || [];
-  const STAPLES = Array.isArray(GROCERY.staples) ? GROCERY.staples : (Array.isArray(RAW.staples) ? RAW.staples : []);
+  const STAPLES = Array.isArray(GROCERY.staples) ? GROCERY.staples : [];
+  const ORGANIC_LABELS = GROCERY.organicLabels || {
+    high: "Higher priority",
+    moderate: "Moderate priority",
+    low: "Lower priority",
+    unranked: "Not specifically ranked"
+  };
 
   // Legacy ID migration map for older localStorage entries only
   const DUPES = {
@@ -110,10 +125,9 @@
   // ---- Helpers ----
   const norm = (s) => (s || "").trim().toLowerCase();
   const monthName = (n) => MONTHS[n - 1] || "";
-  const isVeg = (p) =>
-    !["fruit", "exotic", "citrus"].includes(p.category) &&
-    !/(apple|pear|berry|berries|grape|mango|orange|lemon|lime|banana|melon|kiwi|fig|plum|peach|nectarine|cherry|cherries|papaya|lychee|currant|damson|greengage|pomegranate|passionfruit|avocado|pineapple|grapefruit|clementine|date|guava|persimmon|apricot)/i.test(p.name);
-  const isFruit = (p) => !isVeg(p);
+  const isVeg = (p) => (p.group ? p.group === "vegetable" : p.kind === "veg");
+  const isFruit = (p) => (p.group ? p.group === "fruit" : !isVeg(p));
+  const isHerb = (p) => p.group === "herb" || p.kind === "leaf";
 
   let toastTimer = null;
   const toast = (msg) => {
@@ -137,10 +151,8 @@
   const monthItems = (n) => PRODUCE.filter((p) => p.months && p.months[n]);
 
   function organicLabel(p) {
-    if (p.organicPriority === "high") return "Higher priority";
-    if (p.organicPriority === "moderate") return "Moderate priority";
-    if (p.organicPriority === "low") return "Lower priority";
-    return "Not specifically ranked";
+    const key = p.organicPriority || "unranked";
+    return ORGANIC_LABELS[key] || ORGANIC_LABELS.unranked || "Not specifically ranked";
   }
 
   // ---- Catalogue ----
@@ -164,7 +176,7 @@
         p.id,
         p.name,
         "Fresh Produce",
-        isVeg(p) ? "Vegetables" : "Fruit",
+        p.subcategory || (isVeg(p) ? "Vegetables" : isHerb(p) ? "Herbs" : "Fruit"),
         [p.name.toLowerCase().replace(/s$/, ""), ...(p.altNames || [])],
         p.id,
         false
@@ -377,59 +389,25 @@
     input.setAttribute("aria-expanded", "true");
   }
 
-  // ---- Emoji / colour helpers ----
-  const EMOJI = [
-    [/pineapple/, "🍍"], [/watermelon/, "🍉"], [/sweet potato/, "🍠"], [/potato/, "🥔"],
-    [/peach|nectarine/, "🍑"], [/apple/, "🍎"], [/pear$/, "🍐"],
-    [/strawberr|raspberr|loganberr|tayberr/, "🍓"], [/blackberr|elderberr/, "🫐"],
-    [/blueberr|currant|damson|plum/, "🫐"], [/cherr/, "🍒"], [/grape(?!fruit)/, "🍇"],
-    [/banana|plantain/, "🍌"], [/mango/, "🥭"], [/avocado/, "🥑"], [/kiwi/, "🥝"],
-    [/melon/, "🍈"], [/coconut/, "🥥"], [/lemon|lime/, "🍋"],
-    [/orange|clementine|mandarin|grapefruit/, "🍊"], [/tomato/, "🍅"], [/carrot/, "🥕"],
-    [/broccoli|cauliflower/, "🥦"], [/mushroom/, "🍄"], [/garlic/, "🧄"],
-    [/onion|shallot/, "🧅"], [/chilli/, "🌶️"], [/pepper/, "🫑"],
-    [/cucumber|courgette/, "🥒"], [/aubergine/, "🍆"], [/sweetcorn/, "🌽"],
-    [/chestnut/, "🌰"], [/ginger/, "🫚"], [/\bpea\b|bean|mangetout/, "🫛"]
-  ];
+  // ---- Emoji / colour helpers (prefer data fields; small fallbacks) ----
+  const KIND_DEFAULT_EMOJI = { citrus: "🍊", leaf: "🥬", fruit: "🧺", veg: "🌱", herb: "🌿" };
 
   function kindOf(p) {
-    const n = norm(p.name);
-    if (/orange|lemon|lime|clementine|mandarin|grapefruit/.test(n)) return "citrus";
-    if (/basil|coriander|dill|mint|parsley|sorrel|lettuce|rocket|spinach|kale|cress|cabbage|greens|chard|salad|chicory|pak choi/.test(n))
-      return "leaf";
-    return isFruit(p) ? "fruit" : "veg";
+    if (p?.kind) return p.kind;
+    if (p?.group === "herb") return "leaf";
+    if (p?.group === "fruit") return "fruit";
+    if (p?.group === "vegetable") return "veg";
+    return "veg";
   }
 
   function emojiOf(p) {
-    const n = norm(p.name);
-    const hit = EMOJI.find(([r]) => r.test(n));
-    return hit ? hit[1] : { citrus: "🍊", leaf: "🥬", fruit: "🧺", veg: "🌱" }[kindOf(p)];
+    if (p?.emoji) return p.emoji;
+    return KIND_DEFAULT_EMOJI[kindOf(p)] || "🌱";
   }
 
-  const NAME_HUE = [
-    [/red cabbage|red onion|beetroot|plum|fig/, [300, 60]],
-    [/rhubarb|dragon|lychee/, [340, 80]],
-    [/raspberr|redcurrant|radish|pomegranate|cranberr/, [355, 80]],
-    [/squash|pumpkin|apricot|persimmon/, [28, 90]],
-    [/blackberr|blackcurrant|elderberr|loganberr|tayberr|damson|passion/, [270, 60]],
-    [/parsnip|swede|turnip|celeriac|artichoke|date/, [42, 55]]
-  ];
-  const EMOJI_HUE = [
-    ["🍎🍓🍒🍅🌶🍉", [355, 85]],
-    ["🥕🍊🥭🍑🍠", [28, 95]],
-    ["🍋🍌🍍🌽", [50, 95]],
-    ["🍇🍆🫐", [270, 65]],
-    ["🥔🧄🧅🥥🌰🍄🫚", [35, 50]],
-    ["🥦🥒🥑🥝🫛🫑🥬🍈🍐🌱", [110, 50]]
-  ];
-
   function hueOf(p) {
-    const n = norm(p.name);
-    const byName = NAME_HUE.find(([r]) => r.test(n));
-    if (byName) return byName[1];
-    const e = Array.from(emojiOf(p))[0];
-    const hit = EMOJI_HUE.find(([set]) => set.includes(e));
-    return hit ? hit[1] : [35, 40];
+    if (Array.isArray(p?.hue) && p.hue.length >= 2) return p.hue;
+    return [35, 40];
   }
 
   // ---- Produce card (safe DOM) ----
@@ -587,7 +565,11 @@
     let items = monthItems(viewedMonth).filter((p) => !state.hiddenIds.includes(p.id));
     items = items.filter((p) => {
       if (filter === "peak" && p.months[viewedMonth]?.status !== "peak") return false;
-      if (filter === "uk" && !/🇬🇧|UK|British|Yorkshire|Wye Valley/i.test(p.months[viewedMonth]?.origin || "")) return false;
+      if (filter === "uk") {
+        const m = p.months[viewedMonth];
+        const uk = m?.ukSeason === true || /🇬🇧|UK|British|Yorkshire|Wye Valley/i.test(m?.origin || "");
+        if (!uk) return false;
+      }
       if (filter === "fruit" && !isFruit(p)) return false;
       if (filter === "vegetable" && !isVeg(p)) return false;
       if (filter === "organic" && p.organicPriority !== "high") return false;
@@ -790,20 +772,9 @@
     });
   }
 
-  const COLOURS = {
-    "Fresh Produce": ["#e3f3df", "#4e9a45"],
-    Bakery: ["#fff0cc", "#d99a12"],
-    "Chilled & Dairy": ["#e0edff", "#3f7fd6"],
-    "Meat & Fish": ["#ffe1e4", "#d65368"],
-    Freezer: ["#d9f4f4", "#1f9a9e"],
-    Cupboard: ["#fbe5d6", "#c4672f"],
-    Drinks: ["#eee3fb", "#8a5ac2"],
-    Household: ["#e5e9ef", "#66758c"],
-    Other: ["#eeebe6", "#8d8478"]
-  };
-
   function paint(el, aisle) {
-    const [pale, strong] = COLOURS[aisle] || COLOURS.Other;
+    const meta = AISLE_META[aisle] || AISLE_META.Other || { colours: ["#eeebe6", "#8d8478"] };
+    const [pale, strong] = meta.colours || ["#eeebe6", "#8d8478"];
     el.style.setProperty("--pale", pale);
     el.style.setProperty("--strong", strong);
   }
@@ -990,7 +961,7 @@
       grid.className = "tile-grid";
       monthItems(monthNow)
         .filter((p) => !state.hiddenIds.includes(p.id))
-        .sort((a, b) => (b.months[monthNow].status === "peak") - (a.months[monthNow].status === "peak"))
+        .sort((a, b) => ((b.months[monthNow]?.status === "peak") - (a.months[monthNow]?.status === "peak")))
         .slice(0, 6)
         .forEach((p) =>
           grid.append(tile({ name: p.name, produceId: p.id, aisle: "Fresh Produce" }, () => addItem(p.name, "Fresh Produce", p.id)))
@@ -1029,10 +1000,7 @@
     section("In the basket", state.items.filter((i) => i.ticked), true);
   }
 
-  const AISLE_ICON = {
-    "Fresh Produce": "🥬", Bakery: "🍞", "Chilled & Dairy": "🥛", "Meat & Fish": "🐟",
-    Freezer: "❄️", Cupboard: "🥫", Drinks: "🧃", Household: "🧽", Other: "🛒"
-  };
+  const aisleIcon = (aisle) => (AISLE_META[aisle] || AISLE_META.Other || {}).icon || "🛒";
 
   function tile(item, onTap, done) {
     const n = norm(item.name).replace(/s$/, "");
@@ -1050,7 +1018,7 @@
     const icon = document.createElement("span");
     icon.className = "tile-icon";
     icon.setAttribute("aria-hidden", "true");
-    icon.textContent = fresh && known ? emojiOf(p || { name: item.name }) : known ? AISLE_ICON[item.aisle] : "🛒";
+    icon.textContent = fresh && known ? emojiOf(p || { name: item.name }) : known ? aisleIcon(item.aisle) : "🛒";
     const name = document.createElement("span");
     name.className = "tile-name";
     name.textContent = item.name;

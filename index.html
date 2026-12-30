@@ -274,7 +274,10 @@
         meta: { ...(seasonality.meta || {}), ...(grocery.meta || {}) },
         months: grocery.months,
         aisles: grocery.aisles,
-        staples: grocery.staples
+        subcategories: grocery.subcategories,
+        staples: grocery.staples,
+        catalogue: grocery.catalogue,
+        organicLabels: grocery.organicLabels
       };
 
       const appScript = document.createElement("script");

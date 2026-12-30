@@ -1,7 +1,7 @@
 {
   "name": "Bob’s List",
   "short_name": "Bob’s List",
-  "description": "Likely seasonal UK & global grocery companion.",
+  "description": "UK seasonal produce and grocery buying guide.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FCF9F4",
